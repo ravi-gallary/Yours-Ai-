@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yours AI — Terms &amp; Conditions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4EDE2;
+      --paper: #FBF7F0;
+      --paper-2: #F6EFE4;
+      --ink: #2E2A26;
+      --muted: #6E645B;
+      --line: #E4D9C8;
+      --terra: #C8643C;
+      --terra-d: #A94E2B;
+      --sage: #9DB09A;
+      --sage-d: #5F7A5E;
+      --sand: #E9D9BE;
+      --slate: #34403F;
+      --serif: "Fraunces", Georgia, "Noto Sans Devanagari", serif;
+      --sans: "DM Sans", "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+      --hand: "Caveat", "Noto Sans Devanagari", cursive;
+      --clay: 0 14px 26px -14px rgba(94, 64, 38, .32), 0 3px 8px rgba(94, 64, 38, .08), inset 0 2px 0 rgba(255, 255, 255, .85), inset 0 -4px 8px rgba(160, 120, 80, .09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100%;
+      font-family: var(--sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(80% 55% at 15% 5%, #F8F1E6, transparent 60%),
+        radial-gradient(70% 55% at 90% 90%, #E7DCCB, transparent 60%),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .blob { position: fixed; border-radius: 50% 45% 55% 48%; filter: blur(4px); opacity: .45; pointer-events: none; z-index: 0; }
+    .b1 { width: 320px; height: 320px; background: var(--sand); top: -110px; right: -90px; }
+    .b2 { width: 240px; height: 240px; background: #CFDACB; bottom: 8%; left: -90px; }
+    .b3 { width: 260px; height: 260px; background: #F0CDBB; bottom: -100px; right: -70px; opacity: .36; }
+
+    .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 20px 16px 72px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 2px 14px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-weight: 600; font-size: 21px; }
+    .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--sage-d); box-shadow: 0 0 0 4px rgba(95, 122, 94, .2); }
+    .brand-sub { font-family: var(--hand); font-size: 20px; color: var(--sage-d); transform: rotate(-2deg); }
+
+    .lang-toggle { display: inline-flex; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .lang-btn { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .18s; }
+    .lang-btn[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 4px 10px -4px rgba(94, 64, 38, .28); }
+
+    .hero { text-align: center; padding: 10px 8px 20px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(28px, 4.8vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+    .hero h1 em { color: var(--terra); font-style: italic; }
+    .hero-meta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+    .pill.sage { background: #E6EFE4; border-color: #C3D7BF; color: #365235; }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .toc a {
+      text-decoration: none; font-size: 12px; font-weight: 600; color: var(--terra-d);
+      background: rgba(251, 247, 240, .85); border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 12px; transition: all .15s;
+    }
+    .toc a:hover { background: #F6E3D5; }
+
+    .card { background: var(--paper); border-radius: 24px; padding: 22px 24px; box-shadow: var(--clay); border: 1px solid rgba(228, 217, 200, .7); margin-bottom: 16px; }
+    @media (max-width: 560px) { .card { padding: 18px 16px; border-radius: 20px; } }
+    .card h2 {
+      font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .num {
+      width: 26px; height: 26px; border-radius: 9px; background: #EFE3D2; color: var(--terra-d);
+      font-family: var(--sans); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .card p { font-size: 14px; color: #4A433C; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 13.8px; color: #4A433C; margin-bottom: 8px; }
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+      background: #EFE7DA; color: #5C3A23; padding: 2px 6px; border-radius: 6px;
+    }
+
+    .callout { background: #EBF1E9; border: 1px solid #C9DAC6; border-radius: 16px; padding: 12px 15px; font-size: 13.2px; color: #2F4B2E; margin-top: 10px; }
+    .callout.warn { background: #F6E9DE; border-color: #EBD4C1; color: #6B3C24; }
+
+    .contact-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .c-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px;
+      text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid var(--line);
+      background: var(--paper-2); color: var(--ink);
+    }
+    .c-btn.primary { background: var(--terra); color: #fff; border-color: var(--terra); }
+
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Yours.<em style="color:var(--terra);font-style:italic;">ai</em></span>
+        <span class="brand-sub">Terms &amp; Conditions</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" id="btnHi" aria-pressed="false">Hinglish</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">Terms &amp; <em>Conditions</em></h1>
+      <div class="hero-meta">
+        <span class="pill">App: Yours AI</span>
+        <span class="pill">Publisher: RK Digital Labs</span>
+        <span class="pill sage">Effective: 18 Dec 2026</span>
+      </div>
+    </section>
+
+    <div id="termsBody"></div>
+    <nav class="toc" id="tocNav" style="margin-top:18px;margin-bottom:8px;justify-content:center;"></nav>
+
+    <footer>
+      © 2026 Yours AI (RK Digital Labs) • Official Site: <a href="https://yours-aiii.vercel.app/" target="_blank" rel="noopener" style="color:var(--terra-d);text-decoration:none;font-weight:600;">yours-aiii.vercel.app</a>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const CONTENT = {
+        en: {
+          heroTitle: 'Terms &amp; <em>Conditions</em>',
+          sections: [
+            {
+              id: "t1", num: "1", title: "Acceptance of Terms",
+              body: `<p>By downloading, installing, accessing, or using <b>Yours AI</b> or our companion web tools, you agree to be bound by these Terms &amp; Conditions. If you do not agree with any part of these terms, please stop using the app and uninstall it.</p>
+                     <p>You must be at least 13 years old (or the minimum legal age in your country) to use Yours AI.</p>`
+            },
+            {
+              id: "t2", num: "2", title: "Account & Single-Device Access",
+              body: `<ul>
+                <li>You are responsible for maintaining the security of the Google account used to sign in to Yours AI.</li>
+                <li>For security and fair use, each account supports <b>one active device at a time</b> (<code>1 Gmail = 1 Active Phone</code>). Signing in on a new phone may automatically sign out the previous device.</li>
+                <li>Sharing, reselling, or transferring your active subscription account to others is not permitted.</li>
+              </ul>`
+            },
+            {
+              id: "t3", num: "3", title: "Plans, Credits & Payments",
+              body: `<ul>
+                <li>Yours AI offers paid <b>Normal User</b> and <b>Business</b> subscription plans with defined validity periods and credit limits.</li>
+                <li>Payments submitted for plan activation are subject to verification before the subscription becomes active.</li>
+                <li>Plan pricing, features, credit limits, and promotional offers may be updated from time to time. Existing active plans continue for their approved duration.</li>
+                <li>Once a plan is activated and used, payments are generally non-refundable except in cases of verified duplicate payment or unactivated requests.</li>
+              </ul>`
+            },
+            {
+              id: "t4", num: "4", title: "Acceptable Use Policy",
+              body: `<p>You agree to use Yours AI responsibly and lawfully. You must <b>not</b> use the app to:</p>
+                <ul>
+                  <li>Send spam, bulk unsolicited messages, phishing attempts, scams, or fraudulent offers.</li>
+                  <li>Harass, threaten, impersonate, or mislead other individuals or businesses.</li>
+                  <li>Share illegal, harmful, abusive, or copyrighted content without permission.</li>
+                  <li>Attempt to reverse-engineer, copy, modify, bypass license checks, or disrupt Yours AI services.</li>
+                </ul>
+                <div class="callout warn">Violation of these rules may result in immediate suspension or termination of your account without refund.</div>`
+            },
+            {
+              id: "t5", num: "5", title: "AI-Generated Replies & Your Responsibility",
+              body: `<ul>
+                <li>Yours AI generates automated replies based on the profile details, business information, offers, stock, Q&amp;A rules, and instructions <b>you</b> provide.</li>
+                <li>You are solely responsible for reviewing and keeping your training data accurate and for any replies sent on your behalf.</li>
+                <li>You can pause any channel toggle or block any individual sender at any time using the in-app controls.</li>
+                <li>We do not guarantee that automated replies will always be error-free or suitable for sensitive legal, medical, or financial commitments.</li>
+              </ul>`
+            },
+            {
+              id: "t6", num: "6", title: "Third-Party Messaging Platforms",
+              body: `<p>Yours AI works alongside third-party messaging platforms you choose to enable. Yours AI is an independent tool and is not affiliated with, endorsed by, or sponsored by WhatsApp, Meta, Instagram, Facebook, or Google. You remain responsible for complying with the terms of any third-party platform you use.</p>`
+            },
+            {
+              id: "t7", num: "7", title: "Updates, Availability & Termination",
+              body: `<ul>
+                <li>We may release updates to improve reliability, security, or features. Certain older versions may be disabled when an essential update is released.</li>
+                <li>We strive to keep Yours AI available smoothly, but temporary downtime may occur for maintenance, network issues, or device battery restrictions.</li>
+                <li>You may stop using Yours AI anytime by uninstalling the app, or request cloud account deletion by emailing <code>support@creab.in</code>.</li>
+              </ul>`
+            },
+            {
+              id: "t8", num: "8", title: "Intellectual Property",
+              body: `<p>All rights, branding, design, logo, interface, and software powering <b>Yours AI</b> belong to <b>RK Digital Labs</b>. You may not clone, redistribute, or republish the app or its design without written permission. You retain full ownership of your own personal or business training data.</p>`
+            },
+            {
+              id: "t9", num: "9", title: "Limitation of Liability",
+              body: `<p>Yours AI is provided on an <b>"as is"</b> and <b>"as available"</b> basis. To the maximum extent permitted by law, RK Digital Labs is not liable for indirect, incidental, or consequential damages resulting from missed messages, inaccurate automated replies, third-party platform actions, or device interruptions.</p>`
+            },
+            {
+              id: "t10", num: "10", title: "Changes & Contact",
+              body: `<p>We may update these Terms &amp; Conditions periodically. Continuing to use Yours AI after changes are published means you accept the updated terms.</p>
+                <div class="contact-row">
+                  <a class="c-btn primary" href="mailto:support@creab.in">📩 support@creab.in</a>
+                  <a class="c-btn" href="https://yours-aiii.vercel.app/" target="_blank" rel="noopener">🌐 yours-aiii.vercel.app</a>
+                </div>`
+            }
+          ]
+        },
+        hi: {
+          heroTitle: 'Terms &amp; <em>Conditions</em>',
+          sections: [
+            {
+              id: "t1", num: "1", title: "Terms Ki Manjoori (Acceptance)",
+              body: `<p><b>Yours AI</b> app ya hamari website tools use karne ka matlab hai ki aap in Terms &amp; Conditions se sahmat hain. Agar aap kisi shart se sahmat nahi hain, to kripya app use karna band karein aur uninstall kar dein.</p>
+                     <p>Yours AI use karne ke liye aapki umar kam se kam 13 saal honi chahiye.</p>`
+            },
+            {
+              id: "t2", num: "2", title: "Account Aur Single-Device Security",
+              body: `<ul>
+                <li>Aapke Google login account ki safety ki zimmedari aapki apni hai.</li>
+                <li>Security aur fair use ke liye ek Gmail account ek samay mein <b>sirf 1 phone</b> par active rehta hai (<code>1 Gmail = 1 Active Phone</code>). Naye phone par login karne par purane phone se session logout ho sakta hai.</li>
+                <li>Apna paid account kisi aur ko share, resell ya transfer karna allowed nahi hai.</li>
+              </ul>`
+            },
+            {
+              id: "t3", num: "3", title: "Plans, Credits Aur Payments",
+              body: `<ul>
+                <li>Yours AI mein <b>Normal User</b> aur <b>Business</b> plans alag validity aur credit limits ke saath milte hain.</li>
+                <li>Payment verification hone ke baad hi aapka subscription active hota hai.</li>
+                <li>Plans ki pricing, features aur offers samay ke saath update ho sakte hain, lekin active plan apni validity tak chalta rahega.</li>
+                <li>Ek baar plan active aur use hone ke baad payment generally non-refundable hota hai (siwaye duplicate payment ya unactivated request ke).</li>
+              </ul>`
+            },
+            {
+              id: "t4", num: "4", title: "Sahi Use Ke Niyam (Acceptable Use)",
+              body: `<p>Aap Yours AI ka istemal sirf sahi aur kanooni kaamon ke liye hi karenge. Ye cheezein strictly mana hain:</p>
+                <ul>
+                  <li>Spam, bulk unwanted messages, phishing, scam ya fake offers bhejna.</li>
+                  <li>Kisi vyakti ya business ko pareshan karna, dhamkana ya nakli pehchan banana.</li>
+                  <li>Gair-kanooni ya bina permission copyrighted content share karna.</li>
+                  <li>Yours AI app ko copy, modify, reverse-engineer ya license check bypass karne ki koshish karna.</li>
+                </ul>
+                <div class="callout warn">In niyamon ko todne par aapka account bina refund ke turant suspend ya band kiya ja sakta hai.</div>`
+            },
+            {
+              id: "t5", num: "5", title: "AI Auto-Reply Aur User Ki Zimmedari",
+              body: `<ul>
+                <li>Yours AI sirf aapke bhare hue profile, business info, offers, stock, Q&amp;A rules aur instructions ke aadhaar par reply banata hai.</li>
+                <li>Apna training data sahi rakhna aur AI dwara bheje gaye messages ki zimmedari user ki hoti hai.</li>
+                <li>Aap jab chahein koi bhi channel toggle OFF kar sakte hain ya kisi sender ko 2 second hold karke block kar sakte hain.</li>
+                <li>Legal, medical ya financial sensitive decisions ke liye sirf automated reply par bharosa na karein.</li>
+              </ul>`
+            },
+            {
+              id: "t6", num: "6", title: "Third-Party Messaging Apps",
+              body: `<p>Yours AI ek independent tool hai. Ye WhatsApp, Meta, Instagram, Facebook ya Google se affiliated, sponsored ya endorsed nahi hai. Un platforms ke terms follow karne ki zimmedari user ki hoti hai.</p>`
+            },
+            {
+              id: "t7", num: "7", title: "Updates, Service Availability Aur Termination",
+              body: `<ul>
+                <li>Security aur naye features ke liye hum app updates nikaalte rehte hain. Zaroori update aane par purane versions band kiye ja sakte hain.</li>
+                <li>Maintenance, network issue ya phone battery restriction ki wajah se kabhi-kabhi temporary rukawat aa sakti hai.</li>
+                <li>Aap app uninstall karke kabhi bhi service band kar sakte hain, ya account delete karwane ke liye <code>support@creab.in</code> par email kar sakte hain.</li>
+              </ul>`
+            },
+            {
+              id: "t8", num: "8", title: "Intellectual Property (Malikana Haq)",
+              body: `<p><b>Yours AI</b> ka naam, logo, UI design, aur software <b>RK Digital Labs</b> ki property hai. Bina permission copy ya redistribute karna mana hai. Aapke dwara banaya gaya personal/business training data aapka apna hai.</p>`
+            },
+            {
+              id: "t9", num: "9", title: "Limitation of Liability",
+              body: `<p>Yours AI <b>"as is"</b> aur <b>"as available"</b> basis par provide kiya jata hai. Kisi missed message, galat automated reply, third-party app action ya phone issue se hue indirect nuksaan ke liye RK Digital Labs zimmedar nahi hoga.</p>`
+            },
+            {
+              id: "t10", num: "10", title: "Badlaav Aur Sampark",
+              body: `<p>Hum samay-samay par in Terms &amp; Conditions ko update kar sakte hain. Update ke baad app use karte rehna nayi sharton ki manjoori maana jayega.</p>
+                <div class="contact-row">
+                  <a class="c-btn primary" href="mailto:support@creab.in">📩 support@creab.in</a>
+                  <a class="c-btn" href="https://yours-aiii.vercel.app/" target="_blank" rel="noopener">🌐 yours-aiii.vercel.app</a>
+                </div>`
+            }
+          ]
+        }
+      };
+
+      let lang = "en";
+
+      function render() {
+        const d = CONTENT[lang];
+        document.getElementById("btnEn").setAttribute("aria-pressed", lang === "en");
+        document.getElementById("btnHi").setAttribute("aria-pressed", lang === "hi");
+        document.getElementById("heroTitle").innerHTML = d.heroTitle;
+
+        document.getElementById("tocNav").innerHTML = d.sections
+          .map(s => `<a href="#${s.id}">${s.num}. ${s.title.split(" (")[0]}</a>`)
+          .join("");
+
+        document.getElementById("termsBody").innerHTML = d.sections
+          .map(s => `<section class="card" id="${s.id}"><h2><span class="num">${s.num}</span><span>${s.title}</span></h2>${s.body}</section>`)
+          .join("");
+      }
+
+      document.getElementById("btnEn").addEventListener("click", () => { lang = "en"; render(); });
+      document.getElementById("btnHi").addEventListener("click", () => { lang = "hi"; render(); });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

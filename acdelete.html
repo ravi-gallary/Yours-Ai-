@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yours AI — Account &amp; Data Deletion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4EDE2;
+      --paper: #FBF7F0;
+      --paper-2: #F6EFE4;
+      --ink: #2E2A26;
+      --muted: #6E645B;
+      --line: #E4D9C8;
+      --terra: #C8643C;
+      --terra-d: #A94E2B;
+      --sage: #9DB09A;
+      --sage-d: #5F7A5E;
+      --sand: #E9D9BE;
+      --slate: #34403F;
+      --serif: "Fraunces", Georgia, "Noto Sans Devanagari", serif;
+      --sans: "DM Sans", "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+      --hand: "Caveat", "Noto Sans Devanagari", cursive;
+      --clay: 0 14px 26px -14px rgba(94, 64, 38, .32), 0 3px 8px rgba(94, 64, 38, .08), inset 0 2px 0 rgba(255, 255, 255, .85), inset 0 -4px 8px rgba(160, 120, 80, .09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100%;
+      font-family: var(--sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(80% 55% at 15% 5%, #F8F1E6, transparent 60%),
+        radial-gradient(70% 55% at 90% 90%, #E7DCCB, transparent 60%),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .blob { position: fixed; border-radius: 50% 45% 55% 48%; filter: blur(4px); opacity: .45; pointer-events: none; z-index: 0; }
+    .b1 { width: 320px; height: 320px; background: var(--sand); top: -110px; right: -90px; }
+    .b2 { width: 240px; height: 240px; background: #CFDACB; bottom: 8%; left: -90px; }
+    .b3 { width: 260px; height: 260px; background: #F0CDBB; bottom: -100px; right: -70px; opacity: .36; }
+
+    .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 20px 16px 72px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 2px 14px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-weight: 600; font-size: 21px; }
+    .brand-sub { font-family: var(--hand); font-size: 20px; color: var(--sage-d); transform: rotate(-2deg); }
+
+    .lang-toggle { display: inline-flex; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .lang-btn { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .18s; }
+    .lang-btn[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 4px 10px -4px rgba(94, 64, 38, .28); }
+
+    .hero { text-align: center; padding: 10px 8px 20px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(27px, 4.6vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+    .hero h1 em { color: var(--terra); font-style: italic; }
+    .hero-meta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+    .pill.sage { background: #E6EFE4; border-color: #C3D7BF; color: #365235; }
+
+    .card { background: var(--paper); border-radius: 24px; padding: 22px 24px; box-shadow: var(--clay); border: 1px solid rgba(228, 217, 200, .7); margin-bottom: 16px; }
+    @media (max-width: 560px) { .card { padding: 18px 16px; border-radius: 20px; } }
+    .card h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
+    .num {
+      width: 26px; height: 26px; border-radius: 9px; background: #EFE3D2; color: var(--terra-d);
+      font-family: var(--sans); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .card p { font-size: 14px; color: #4A433C; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 13.8px; color: #4A433C; margin-bottom: 8px; }
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+      background: #EFE7DA; color: #5C3A23; padding: 2px 6px; border-radius: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .callout { background: #EBF1E9; border: 1px solid #C9DAC6; border-radius: 16px; padding: 12px 15px; font-size: 13.2px; color: #2F4B2E; margin-top: 10px; }
+    .callout.warn { background: #F6E9DE; border-color: #EBD4C1; color: #6B3C24; }
+
+    label.field { display: block; font-size: 12.8px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: #FFFDF9; color: var(--ink); font: inherit; font-size: 13.5px; transition: border-color .16s, box-shadow .16s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(200, 100, 60, .14); }
+    .check-row { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; color: #4A433C; margin-bottom: 14px; cursor: pointer; }
+    .check-row input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--terra); flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--paper-2); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: transform .15s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn.danger { background: #B8422C; color: #fff; border-color: #B8422C; box-shadow: 0 10px 18px -8px rgba(184, 66, 44, .55); width: 100%; padding: 13px 22px; font-size: 14.5px; }
+
+    .contact-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translate(-50%, -18px); background: var(--slate); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: all .22s; z-index: 120; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span>Yours.<em style="color:var(--terra);font-style:italic;">ai</em></span>
+        <span class="brand-sub">Data Deletion</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" id="btnHi" aria-pressed="false">Hinglish</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">Account &amp; <em>Data Deletion</em></h1>
+      <div class="hero-meta">
+        <span class="pill">App: Yours AI</span>
+        <span class="pill">Publisher: RK Digital Labs</span>
+        <span class="pill sage">Updated: 18 Dec 2026</span>
+      </div>
+    </section>
+
+    <div id="infoSections"></div>
+
+    <!-- Interactive Deletion Request Form -->
+    <section class="card" id="request-form">
+      <h2><span class="num">4</span><span id="formHeading">Submit Account Deletion Request</span></h2>
+      <p id="formSub">Fill out your registered Gmail address below. Clicking the button opens your email app with a pre-filled deletion request to <b>support@creab.in</b>.</p>
+
+      <form id="delForm" style="margin-top:12px;">
+        <div class="grid-2">
+          <label class="field">
+            <span id="lblName">Your Name</span>
+            <input id="dName" type="text" placeholder="Your full name" required />
+          </label>
+          <label class="field">
+            <span id="lblEmail">Registered Gmail Address</span>
+            <input id="dEmail" type="email" placeholder="you@gmail.com" required />
+          </label>
+        </div>
+        <label class="field">
+          <span id="lblType">What would you like deleted?</span>
+          <select id="dType">
+            <option value="Delete my entire Yours AI account and all cloud data">Delete my entire Yours AI account and all cloud data</option>
+            <option value="Delete only my AI/profile data (keep account)">Delete only my profile / cloud data (keep account)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span id="lblReason">Reason (Optional)</span>
+          <textarea id="dReason" rows="2" placeholder="Optional feedback..."></textarea>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="dConfirm" required />
+          <span id="lblConfirm">I understand that permanent account deletion cannot be undone and any active plan remaining balance will end once deleted.</span>
+        </label>
+        <button type="submit" class="btn danger" id="submitDelBtn">🗑 Send Account Deletion Request</button>
+      </form>
+
+      <div class="contact-row" style="margin-top:14px;">
+        <a class="btn" href="mailto:support@creab.in?subject=Delete%20Yours%20AI%20Account">📩 Email Manually</a>
+        <button type="button" class="btn" id="copyEmailBtn">📋 Copy support@creab.in</button>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Yours AI (RK Digital Labs) • Official Site: <a href="https://yours-aiii.vercel.app/" target="_blank" rel="noopener" style="color:var(--terra-d);text-decoration:none;font-weight:600;">yours-aiii.vercel.app</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function() {
+      const CONTENT = {
+        en: {
+          heroTitle: 'Account &amp; <em>Data Deletion</em>',
+          formHeading: "Submit Account Deletion Request",
+          formSub: "Fill out your registered Gmail address below. Clicking the button opens your email app with a pre-filled deletion request to <b>support@creab.in</b>.",
+          lblName: "Your Name",
+          lblEmail: "Registered Gmail Address",
+          lblType: "What would you like deleted?",
+          lblReason: "Reason (Optional)",
+          lblConfirm: "I understand that permanent account deletion cannot be undone and any active plan remaining balance will end once deleted.",
+          submitDelBtn: "🗑 Send Account Deletion Request",
+          sections: [
+            {
+              num: "1",
+              title: "How to Delete Your Account",
+              body: `<p>You can permanently delete your <b>Yours AI</b> account and associated cloud data at any time:</p>
+                <ul>
+                  <li><b>Option A (Fastest):</b> Fill out the deletion request form below and send the pre-filled email from your registered Gmail account.</li>
+                  <li><b>Option B (Direct Email):</b> Send an email to <code>support@creab.in</code> from your registered Gmail with the subject <code>Delete Yours AI Account</code>.</li>
+                </ul>
+                <div class="callout"><b>Tip:</b> If you want to keep a copy of your AI setup before deleting, open <b>Details → Download AI Data</b> inside the app first.</div>`
+            },
+            {
+              num: "2",
+              title: "Data Deleted vs. Retained",
+              body: `<div class="grid-2">
+                <div style="background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px;">
+                  <b style="display:block;font-size:13.8px;color:#2F4B2E;margin-bottom:6px;">✓ Permanently Deleted</b>
+                  <ul style="padding-left:18px;font-size:13px;">
+                    <li>Your login account profile (name, Gmail, user ID).</li>
+                    <li>Active session and device link records.</li>
+                    <li>Subscription plan status and credit counters.</li>
+                    <li>Cloud-stored account preferences.</li>
+                  </ul>
+                </div>
+                <div style="background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px;">
+                  <b style="display:block;font-size:13.8px;color:#6B3C24;margin-bottom:6px;">ℹ Limited Retention</b>
+                  <ul style="padding-left:18px;font-size:13px;">
+                    <li>Basic payment transaction records may be retained briefly solely where required for accounting, tax, or fraud-prevention compliance.</li>
+                    <li>No message contents or AI training profiles are retained in these records.</li>
+                  </ul>
+                </div>
+              </div>`
+            },
+            {
+              num: "3",
+              title: "Deleting Local Data & Processing Time",
+              body: `<ul>
+                <li><b>Instant Local Deletion:</b> Clearing app storage or uninstalling <b>Yours AI</b> immediately removes all locally stored chat history, blocked senders, and AI training data from your phone.</li>
+                <li><b>Cloud Processing Time:</b> After verifying account ownership, our team permanently completes cloud deletion requests within <b>7 business days</b> and sends a confirmation reply to your email.</li>
+              </ul>
+              <div class="callout warn">Requests must be sent from the exact Gmail address registered with your Yours AI account to protect against unauthorized deletion.</div>`
+            }
+          ]
+        },
+        hi: {
+          heroTitle: 'Account &amp; <em>Data Deletion</em>',
+          formHeading: "Account Delete Karne Ki Request Bhejein",
+          formSub: "Neeche apni registered Gmail ID bharein. Button dabate hi <b>support@creab.in</b> ke liye ready email khul jayegi.",
+          lblName: "Aapka Naam",
+          lblEmail: "Registered Gmail ID",
+          lblType: "Aap kya delete karwana chahte hain?",
+          lblReason: "Reason (Optional)",
+          lblConfirm: "Main samajhta hoon ki account permanent delete hone ke baad wapas recover nahi hoga aur bacha hua active plan band ho jayega.",
+          submitDelBtn: "🗑 Deletion Request Email Bhejein",
+          sections: [
+            {
+              num: "1",
+              title: "Account Delete Kaise Karein",
+              body: `<p>Aap apna <b>Yours AI</b> account aur cloud data kabhi bhi permanently delete karwa sakte hain:</p>
+                <ul>
+                  <li><b>Option A:</b> Neeche diya gaya form bhar kar apni registered Gmail se email bhej dein.</li>
+                  <li><b>Option B:</b> Seedha <code>support@creab.in</code> par subject <code>Delete Yours AI Account</code> likh kar apni registered Gmail se mail karein.</li>
+                </ul>
+                <div class="callout"><b>Tip:</b> Delete karne se pehle agar apna AI backup rakhna ho to app mein <b>Details → Download AI Data</b> kar lein.</div>`
+            },
+            {
+              num: "2",
+              title: "Kaunsa Data Delete Hota Hai",
+              body: `<div class="grid-2">
+                <div style="background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px;">
+                  <b style="display:block;font-size:13.8px;color:#2F4B2E;margin-bottom:6px;">✓ Permanently Delete Hoga</b>
+                  <ul style="padding-left:18px;font-size:13px;">
+                    <li>Aapka account profile (naam, Gmail, user ID).</li>
+                    <li>Active session aur device link record.</li>
+                    <li>Plan status aur credit usage counters.</li>
+                    <li>Cloud par saved account preferences.</li>
+                  </ul>
+                </div>
+                <div style="background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px;">
+                  <b style="display:block;font-size:13.8px;color:#6B3C24;margin-bottom:6px;">ℹ Temporary Record</b>
+                  <ul style="padding-left:18px;font-size:13px;">
+                    <li>Accounting/legal zaroorat ke liye basic payment transaction records kuch samay ke liye rakhe ja sakte hain.</li>
+                    <li>Inme koi message content ya AI training data nahi hota.</li>
+                  </ul>
+                </div>
+              </div>`
+            },
+            {
+              num: "3",
+              title: "Local Data & Processing Time",
+              body: `<ul>
+                <li><b>Turant Local Delete:</b> App ka data clear karne ya uninstall karne par phone ki saari local chats, blocked list aur AI training data turant hat jata hai.</li>
+                <li><b>Cloud Delete Time:</b> Verification ke baad humari team <b>7 business days</b> ke andar aapka account delete karke confirmation email bhej deti hai.</li>
+              </ul>
+              <div class="callout warn">Security ke liye request usi Gmail address se bhejein jisse aapne Yours AI mein login kiya tha.</div>`
+            }
+          ]
+        }
+      };
+
+      let lang = "en";
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+
+      function render() {
+        const d = CONTENT[lang];
+        document.getElementById("btnEn").setAttribute("aria-pressed", lang === "en");
+        document.getElementById("btnHi").setAttribute("aria-pressed", lang === "hi");
+        document.getElementById("heroTitle").innerHTML = d.heroTitle;
+        document.getElementById("formHeading").textContent = d.formHeading;
+        document.getElementById("formSub").innerHTML = d.formSub;
+        document.getElementById("lblName").textContent = d.lblName;
+        document.getElementById("lblEmail").textContent = d.lblEmail;
+        document.getElementById("lblType").textContent = d.lblType;
+        document.getElementById("lblReason").textContent = d.lblReason;
+        document.getElementById("lblConfirm").textContent = d.lblConfirm;
+        document.getElementById("submitDelBtn").textContent = d.submitDelBtn;
+
+        document.getElementById("infoSections").innerHTML = d.sections.map(sec => `
+          <section class="card">
+            <h2><span class="num">${sec.num}</span><span>${sec.title}</span></h2>
+            ${sec.body}
+          </section>
+        `).join("");
+      }
+
+      document.getElementById("btnEn").addEventListener("click", () => { lang = "en"; render(); });
+      document.getElementById("btnHi").addEventListener("click", () => { lang = "hi"; render(); });
+
+      document.getElementById("copyEmailBtn").addEventListener("click", () => {
+        const email = "support@creab.in";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => showToast("Email copied ✓"), () => fallbackCopy(email));
+        } else {
+          fallbackCopy(email);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Email copied ✓"); } catch { showToast("Copy failed"); }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("delForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("dName").value.trim();
+        const email = document.getElementById("dEmail").value.trim();
+        const type = document.getElementById("dType").value;
+        const reason = document.getElementById("dReason").value.trim() || "Not specified";
+        const subject = encodeURIComponent(`Delete Yours AI Account — ${email}`);
+        const body = encodeURIComponent(`Hello Yours AI Support,\n\nI would like to request account/data deletion:\n\nName: ${name}\nRegistered Gmail: ${email}\nRequest Type: ${type}\nReason: ${reason}\n\nThank you.`);
+        window.location.href = `mailto:support@creab.in?subject=${subject}&body=${body}`;
+        showToast("Opening your email app...");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

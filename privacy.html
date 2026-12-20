@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yours AI — Privacy Policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4EDE2;
+      --paper: #FBF7F0;
+      --paper-2: #F6EFE4;
+      --ink: #2E2A26;
+      --muted: #6E645B;
+      --line: #E4D9C8;
+      --terra: #C8643C;
+      --terra-d: #A94E2B;
+      --sage: #9DB09A;
+      --sage-d: #5F7A5E;
+      --sand: #E9D9BE;
+      --slate: #34403F;
+      --serif: "Fraunces", Georgia, "Noto Sans Devanagari", serif;
+      --sans: "DM Sans", "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+      --hand: "Caveat", "Noto Sans Devanagari", cursive;
+      --clay: 0 14px 26px -14px rgba(94, 64, 38, .32), 0 3px 8px rgba(94, 64, 38, .08), inset 0 2px 0 rgba(255, 255, 255, .85), inset 0 -4px 8px rgba(160, 120, 80, .09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100%;
+      font-family: var(--sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(80% 55% at 15% 5%, #F8F1E6, transparent 60%),
+        radial-gradient(70% 55% at 90% 90%, #E7DCCB, transparent 60%),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .blob { position: fixed; border-radius: 50% 45% 55% 48%; filter: blur(4px); opacity: .45; pointer-events: none; z-index: 0; }
+    .b1 { width: 320px; height: 320px; background: var(--sand); top: -110px; right: -90px; }
+    .b2 { width: 240px; height: 240px; background: #CFDACB; bottom: 8%; left: -90px; }
+    .b3 { width: 260px; height: 260px; background: #F0CDBB; bottom: -100px; right: -70px; opacity: .36; }
+
+    .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 20px 16px 72px; }
+
+    /* Header */
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 2px 14px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-weight: 600; font-size: 21px; }
+    .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--sage-d); box-shadow: 0 0 0 4px rgba(95, 122, 94, .2); }
+    .brand-sub { font-family: var(--hand); font-size: 20px; color: var(--sage-d); transform: rotate(-2deg); }
+
+    .lang-toggle { display: inline-flex; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .lang-btn { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .18s; }
+    .lang-btn[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 4px 10px -4px rgba(94, 64, 38, .28); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 10px 8px 20px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(28px, 4.8vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+    .hero h1 em { color: var(--terra); font-style: italic; }
+    .hero-meta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+    .pill.sage { background: #E6EFE4; border-color: #C3D7BF; color: #365235; }
+
+    /* Quick At-a-Glance Grid */
+    .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 680px) { .summary-grid { grid-template-columns: 1fr; } }
+    .sum-card { background: var(--paper); border-radius: 20px; padding: 15px 16px; box-shadow: var(--clay); border: 1px solid rgba(228, 217, 200, .7); }
+    .sum-card b { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--ink); }
+    .sum-card p { font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+
+    /* TOC */
+    .toc { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .toc a {
+      text-decoration: none; font-size: 12px; font-weight: 600; color: var(--terra-d);
+      background: rgba(251, 247, 240, .85); border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 12px; transition: all .15s;
+    }
+    .toc a:hover { background: #F6E3D5; }
+
+    /* Policy Section Card */
+    .card { background: var(--paper); border-radius: 24px; padding: 22px 24px; box-shadow: var(--clay); border: 1px solid rgba(228, 217, 200, .7); margin-bottom: 16px; }
+    @media (max-width: 560px) { .card { padding: 18px 16px; border-radius: 20px; } }
+    .card h2 {
+      font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .num {
+      width: 26px; height: 26px; border-radius: 9px; background: #EFE3D2; color: var(--terra-d);
+      font-family: var(--sans); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .card p { font-size: 14px; color: #4A433C; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 13.8px; color: #4A433C; margin-bottom: 8px; }
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+      background: #EFE7DA; color: #5C3A23; padding: 2px 6px; border-radius: 6px;
+    }
+
+    /* Data Table */
+    .tbl-wrap { overflow-x: auto; margin-top: 8px; border-radius: 14px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--paper-2); font-weight: 700; color: var(--ink); font-size: 12.2px; }
+    tr:last-child td { border-bottom: 0; }
+    td { color: #4A433C; }
+
+    /* Highlight box */
+    .callout { background: #EBF1E9; border: 1px solid #C9DAC6; border-radius: 16px; padding: 12px 15px; font-size: 13.2px; color: #2F4B2E; margin-top: 10px; }
+    .callout.warn { background: #F6E9DE; border-color: #EBD4C1; color: #6B3C24; }
+
+    /* Contact card */
+    .contact-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .c-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px;
+      text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid var(--line);
+      background: var(--paper-2); color: var(--ink);
+    }
+    .c-btn.primary { background: var(--terra); color: #fff; border-color: var(--terra); }
+
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Yours.<em style="color:var(--terra);font-style:italic;">ai</em></span>
+        <span class="brand-sub">Privacy Policy</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" id="btnHi" aria-pressed="false">Hinglish</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">Privacy <em>Policy</em></h1>
+      <div class="hero-meta">
+        <span class="pill">App: Yours AI</span>
+        <span class="pill">Package: in.ravidigitallabs.yoursai</span>
+        <span class="pill sage">Effective: 18 Dec 2026</span>
+      </div>
+    </section>
+
+    <!-- 3 Key Promises -->
+    <div class="summary-grid" id="summaryGrid"></div>
+
+    <!-- Quick Navigation -->
+    <nav class="toc" id="tocNav">
+      <a href="#s1">1. Data We Collect</a>
+      <a href="#s2">2. On-Device Processing</a>
+      <a href="#s3">3. Permissions Used</a>
+      <a href="#s4">4. How We Use Data</a>
+      <a href="#s5">5. Data We Never Collect</a>
+      <a href="#s6">6. Storage &amp; Security</a>
+      <a href="#s7">7. Your Controls &amp; Deletion</a>
+      <a href="#s8">8. Contact Us</a>
+    </nav>
+
+    <div id="policyBody"></div>
+
+    <footer>
+      © 2026 Yours AI (RK Digital Labs) • Official Site: <a href="https://yours-aiii.vercel.app/" target="_blank" rel="noopener" style="color:var(--terra-d);text-decoration:none;font-weight:600;">yours-aiii.vercel.app</a>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const CONTENT = {
+        en: {
+          heroTitle: 'Privacy <em>Policy</em>',
+          summaries: [
+            { title: "🔒 No Data Selling", desc: "We never sell, rent, or trade your personal information, messages, or AI training data to advertisers or data brokers." },
+            { title: "📱 Local-First AI Data", desc: "Your chat history, blocked senders list, and AI training data are stored locally on your device securely on your device." },
+            { title: "🎛 Full User Control", desc: "You decide which app channels (WhatsApp, Instagram, SMS, etc.) are enabled, export/import your backup, or delete your account anytime." }
+          ],
+          sections: [
+            {
+              id: "s1",
+              num: "1",
+              title: "Information We Collect (Cloud / Firebase)",
+              body: `
+                <p>When you sign in to <b>Yours AI</b> (<code>in.ravidigitallabs.yoursai</code>), we collect only the minimum information required to manage your account, subscription plan, and single-device protection using secure cloud authentication and storage services:</p>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead><tr><th>Data Category</th><th>Exact Details</th><th>Where Stored</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>Google Account Info</b></td><td>Name, email address, and unique Firebase User ID (UID) via Google Sign-In.</td><td>Secure Cloud Account Storage</td></tr>
+                      <tr><td><b>Plan &amp; Credits</b></td><td>Account type (Normal User / Business), active plan tier, expiry timestamp, AI credit usage counter, and promo code redemptions.</td><td>Secure Cloud Storage</td></tr>
+                      <tr><td><b>Payment Verification</b></td><td>Manual UPI payment request details you submit (plan chosen, amount, and transaction reference/UTR) for approval. We do <b>not</b> collect bank passwords, PINs, or card numbers.</td><td>Secure Cloud Verification Records</td></tr>
+                      <tr><td><b>Single-Device Session</b></td><td>A generated session token (for 1 Gmail = 1 Active Phone protection) and last active timestamp.</td><td>Secure Cloud Session Storage</td></tr>
+                      <tr><td><b>App Updates &amp; Alerts</b></td><td>Read-only update configuration and admin notification alerts sent to the app.</td><td>Secure App Configuration</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              id: "s2",
+              num: "2",
+              title: "Data Processed Locally On Your Device",
+              body: `
+                <p>The following information is stored locally on your Android device so the AI auto-reply engine can work reliably:</p>
+                <ul>
+                  <li><b>Incoming Notification Content:</b> Sender name and message text from only the channels you explicitly enable (WhatsApp, WhatsApp Business, Instagram, Facebook, Gmail, or SMS), read solely to display in your Home feed and send automated replies to help reply to incoming messages.</li>
+                  <li><b>AI Training Data:</b> Your name/business name, category, bio/description, offers, stock items (with price/quantity), custom Q&amp;A rules, long "Train Your AI" instructions, strict refusal message, and selected reply language.</li>
+                  <li><b>Blocked Senders List:</b> Contacts you long-press (2 seconds) to block on the Home screen are saved in local app storage so the AI stays silent for those senders.</li>
+                  <li><b>Manual Backup Files:</b> Only when you tap <b>Download AI Data</b> or <b>Upload AI Data</b>, a JSON file (<code>yours_ai_training_data.json</code>) is saved to or read from your phone's <code>Downloads</code> folder at your direction.</li>
+                </ul>
+                <div class="callout">Note: When generating an AI reply using an active plan, the incoming message snippet and your relevant AI instructions are processed solely to produce the reply text for that conversation.</div>
+              `
+            },
+            {
+              id: "s3",
+              num: "3",
+              title: "App Access & Device Features",
+              body: `
+                <div class="tbl-wrap">
+                  <table>
+                    <thead><tr><th>Access Type</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>Message Access</b></td><td>Reads and responds to incoming messages only from the messaging apps you explicitly choose to enable.</td></tr>
+                      <tr><td><b>Internet Access</b></td><td>Needed for sign-in, plan verification, app updates, and generating automated replies.</td></tr>
+                      <tr><td><b>Notifications</b></td><td>Displays app status, reminders, and important account updates.</td></tr>
+                      <tr><td><b>Background Running</b></td><td>Helps the assistant stay active reliably even when your phone screen is locked or after a device restart.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              id: "s4",
+              num: "4",
+              title: "How We Use Your Data",
+              body: `
+                <ul>
+                  <li>Authenticate your account via Google Sign-In and enforce single-device session security (<code>1 Gmail = 1 Active Phone</code>).</li>
+                  <li>Activate, track, and verify your Normal User or Business subscription plan, credits, and manual UPI payment requests.</li>
+                  <li>Generate automated replies strictly following your configured AI training rules, stock availability, and refusal policy.</li>
+                  <li>Notify you about important app updates, including required version upgrades within the app.</li>
+                  <li>Provide technical support when you contact us at <code>support@creab.in</code>.</li>
+                </ul>
+              `
+            },
+            {
+              id: "s5",
+              num: "5",
+              title: "Data We Do NOT Collect",
+              body: `
+                <ul>
+                  <li>We do <b>not</b> access your Contacts / Address Book.</li>
+                  <li>We do <b>not</b> access your Camera, Microphone, Photos, or Video gallery (except a single JSON file you manually pick during Upload AI Data).</li>
+                  <li>We do <b>not</b> track your precise GPS location.</li>
+                  <li>We do <b>not</b> collect UPI PINs, bank passwords, OTPs, or debit/credit card numbers.</li>
+                  <li>We do <b>not</b> sell your data to third-party advertisers.</li>
+                </ul>
+              `
+            },
+            {
+              id: "s6",
+              num: "6",
+              title: "Third-Party Services & Security",
+              body: `
+                <p>Yours AI uses trusted Google infrastructure to operate securely:</p>
+                <ul>
+                  <li><b>Google Firebase Authentication &amp; Cloud Firestore:</b> Encrypted HTTPS/TLS data transmission for login, plan verification, and payment approval status.</li>
+                  <li><b>Google Sign-In:</b> Handles OAuth authentication without exposing your Google password to Yours AI.</li>
+                  <li><b>Release-Signed App:</b> Every official APK is digitally signed so Android can verify its authenticity.</li>
+                </ul>
+                <div class="callout warn"><b>Children's Privacy:</b> Yours AI is intended for business and personal productivity users aged 13 and older. We do not knowingly collect personal information from children under 13.</div>
+              `
+            },
+            {
+              id: "s7",
+              num: "7",
+              title: "Your Rights, Controls & Data Deletion",
+              body: `
+                <ul>
+                  <li><b>Stop Reading Messages Instantly:</b> Turn off any channel toggle in the Permission tab, or revoke <b>Notification Access</b> in your Android Settings at any time.</li>
+                  <li><b>Block Specific Contacts:</b> Long-press any chat card on the Home screen for 2 seconds and tap <b>Block AI</b> so replies stop for that sender.</li>
+                  <li><b>Export or Delete Local Data:</b> Use <b>Download AI Data</b> to export your backup. Clearing app storage or uninstalling Yours AI permanently removes all local chats, training data, and blocked lists from your phone.</li>
+                  <li><b>Delete Your Account (Cloud Data):</b> Email us from your registered Gmail address at <b>support@creab.in</b> with the subject <code>Delete Yours AI Account</code>. We will delete your Firebase account record and associated cloud profile data.</li>
+                </ul>
+              `
+            },
+            {
+              id: "s8",
+              num: "8",
+              title: "Changes & Contact Information",
+              body: `
+                <p>We may update this Privacy Policy when new features are added to Yours AI. Any updates will be published on this page with an updated effective date.</p>
+                <p>If you have any questions about your privacy or data handling, contact us directly:</p>
+                <div class="contact-row">
+                  <a class="c-btn primary" href="mailto:support@creab.in">📩 support@creab.in</a>
+                  <a class="c-btn" href="https://yours-aiii.vercel.app/" target="_blank" rel="noopener">🌐 yours-aiii.vercel.app</a>
+                </div>
+              `
+            }
+          ]
+        },
+        hi: {
+          heroTitle: 'Privacy <em>Policy</em>',
+          summaries: [
+            { title: "🔒 Data Sale Nahi Hota", desc: "Hum aapka personal data, messages ya AI training data kisi bhi advertiser ya third party ko sell ya rent nahi karte." },
+            { title: "📱 Local-First Storage", desc: "Aapki chat history, blocked senders list aur AI training data aapke apne phone ke securely locally save rehta hai." },
+            { title: "🎛 Poora Control Aapke Haath", desc: "Aap jab chahein kisi channel ko OFF kar sakte hain, backup download/upload kar sakte hain, ya account delete karwa sakte hain." }
+          ],
+          sections: [
+            {
+              id: "s1",
+              num: "1",
+              title: "Hum Kya Data Lete Hain (Cloud / Firebase)",
+              body: `
+                <p><b>Yours AI</b> (<code>in.ravidigitallabs.yoursai</code>) mein Google Login karne par sirf zaroori account data Google Firebase mein save hota hai:</p>
+                <div class="tbl-wrap">
+                  <table>
+                    <thead><tr><th>Data Type</th><th>Exact Details</th><th>Kahan Save Hota Hai</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>Google Account Info</b></td><td>Aapka Naam, Gmail ID aur unique Firebase UID (Google Sign-In ke zariye).</td><td>Secure Cloud Account Storage</td></tr>
+                      <tr><td><b>Plan &amp; Credits</b></td><td>Account type (Normal User / Business), active plan, expiry date, AI credit count aur promo code usage.</td><td>Secure Cloud Storage</td></tr>
+                      <tr><td><b>Payment Verification</b></td><td>Manual UPI payment request details (plan, amount, UTR/reference). Hum <b>kabhi</b> UPI PIN, bank password ya card number nahi lete.</td><td>Secure Cloud Verification Records</td></tr>
+                      <tr><td><b>Single-Device Session</b></td><td><code>1 Gmail = 1 Active Phone</code> security ke liye session ID aur last seen timestamp.</td><td>Secure Cloud Session Storage</td></tr>
+                      <tr><td><b>Updates &amp; Alerts</b></td><td>App update status aur admin alerts dikhane ke liye read-only config.</td><td>Secure App Configuration</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              id: "s2",
+              num: "2",
+              title: "Phone Ke Andar Local Store Hone Wala Data",
+              body: `
+                <ul>
+                  <li><b>Incoming Notifications:</b> Sirf unhi apps ke sender name aur message text jo aapne ON kiye hain (WhatsApp, WA Business, Instagram, Facebook, Gmail, SMS), taaki Home feed dikhe aur auto-reply bheja ja sake.</li>
+                  <li><b>AI Training Data:</b> Aapka naam/business name, category, bio, offers, stock (price/qty), Q&amp;A rules, lambi Train Your AI jaankari, refusal message aur reply language.</li>
+                  <li><b>Blocked Senders List:</b> Jin contacts ko aap Home screen par 2 second hold karke block karte hain, wo locally save rehte hain taaki AI unhe reply na kare.</li>
+                  <li><b>Manual Backup File:</b> Sirf jab aap khud <b>Download AI Data</b> ya <b>Upload AI Data</b> dabate hain, tab <code>Downloads/yours_ai_training_data.json</code> file save ya read hoti hai.</li>
+                </ul>
+              `
+            },
+            {
+              id: "s3",
+              num: "3",
+              title: "App Access Aur Zaroori Features",
+              body: `
+                <div class="tbl-wrap">
+                  <table>
+                    <thead><tr><th>Access Type</th><th>Kyun Zaroori Hai</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>Message Access</b></td><td>Sirf unhi messaging apps ke messages padhne aur reply karne ke liye jo aapne ON kiye hain.</td></tr>
+                      <tr><td><b>Internet Access</b></td><td>Sign-in, plan verification, updates aur auto-reply chalane ke liye.</td></tr>
+                      <tr><td><b>Notifications</b></td><td>App status, reminders aur zaroori account alerts dikhane ke liye.</td></tr>
+                      <tr><td><b>Background Running</b></td><td>Screen lock hone ya phone restart hone par bhi assistant ko active rakhne ke liye.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              `
+            },
+            {
+              id: "s4",
+              num: "4",
+              title: "Data Ka Use Kaise Hota Hai",
+              body: `
+                <ul>
+                  <li>Google Login aur single-device session security (<code>1 Gmail = 1 Active Phone</code>) chalane ke liye.</li>
+                  <li>Aapke subscription plan, credits aur manual UPI payment approval ko manage karne ke liye.</li>
+                  <li>Aapke bhare hue AI training data, stock status aur refusal policy ke hisaab se auto-reply bhejne ke liye.</li>
+                  <li>Zaroori app updates aur support (` + '<code>support@creab.in</code>' + `) dene ke liye.</li>
+                </ul>
+              `
+            },
+            {
+              id: "s5",
+              num: "5",
+              title: "Hum Kya Data BILKUL Nahi Lete",
+              body: `
+                <ul>
+                  <li>Hum aapke <b>Contacts / Address Book</b> ko access nahi karte.</li>
+                  <li>Hum aapka <b>Camera, Microphone, Photos ya Videos</b> access nahi karte (sirf Upload AI Data par aapki chuni hui JSON file read hoti hai).</li>
+                  <li>Hum aapki <b>GPS Location</b> track nahi karte.</li>
+                  <li>Hum <b>UPI PIN, OTP, Bank Password ya Card Details</b> kabhi nahi maangte.</li>
+                </ul>
+              `
+            },
+            {
+              id: "s6",
+              num: "6",
+              title: "Security Aur Third-Party Services",
+              body: `
+                <ul>
+                  <li><b>Google Firebase:</b> Encrypted HTTPS/TLS connection ke saath login, plan aur payment status store hota hai.</li>
+                  <li><b>Google Sign-In:</b> Aapka Google password Yours AI ke paas kabhi nahi aata.</li>
+                  <li><b>Release-Signed APK:</b> Official signed build taaki app ki authenticity verified rahe.</li>
+                </ul>
+                <div class="callout warn"><b>Children's Privacy:</b> Yours AI 13 saal se upar ke users ke liye banaya gaya hai.</div>
+              `
+            },
+            {
+              id: "s7",
+              num: "7",
+              title: "Data Control Aur Account Delete Kaise Karein",
+              body: `
+                <ul>
+                  <li><b>Turant Band Karein:</b> Permission tab se koi bhi channel toggle OFF karein ya Phone Settings → Notification Access se Yours AI band kar dein.</li>
+                  <li><b>Contact Block Karein:</b> Home screen par kisi bhi chat par 2 second hold karke <b>Block AI</b> daba dein.</li>
+                  <li><b>Local Data Hatayein:</b> App ka Clear Data karein ya uninstall karein — saari local chats, training data aur blocked list phone se delete ho jayegi.</li>
+                  <li><b>Account Delete Karein:</b> Apni registered Gmail se <b>support@creab.in</b> par subject <code>Delete Yours AI Account</code> bhej dein. Hum aapka cloud account data delete kar denge.</li>
+                </ul>
+              `
+            },
+            {
+              id: "s8",
+              num: "8",
+              title: "Sampark Karein (Contact Us)",
+              body: `
+                <p>Privacy ya data se jude kisi bhi sawaal ke liye seedha humse contact karein:</p>
+                <div class="contact-row">
+                  <a class="c-btn primary" href="mailto:support@creab.in">📩 support@creab.in</a>
+                  <a class="c-btn" href="https://yours-aiii.vercel.app/" target="_blank" rel="noopener">🌐 yours-aiii.vercel.app</a>
+                </div>
+              `
+            }
+          ]
+        }
+      };
+
+      let lang = "en";
+
+      function render() {
+        const d = CONTENT[lang];
+        document.getElementById("btnEn").setAttribute("aria-pressed", lang === "en");
+        document.getElementById("btnHi").setAttribute("aria-pressed", lang === "hi");
+        document.getElementById("heroTitle").innerHTML = d.heroTitle;
+
+        const sg = document.getElementById("summaryGrid");
+        sg.innerHTML = d.summaries.map(s => `
+          <div class="sum-card">
+            <b>${s.title}</b>
+            <p>${s.desc}</p>
+          </div>
+        `).join("");
+
+        const toc = document.getElementById("tocNav");
+        toc.innerHTML = d.sections.map(sec => `<a href="#${sec.id}">${sec.num}. ${sec.title.split(" (")[0]}</a>`).join("");
+
+        const body = document.getElementById("policyBody");
+        body.innerHTML = d.sections.map(sec => `
+          <section class="card" id="${sec.id}">
+            <h2><span class="num">${sec.num}</span><span>${sec.title}</span></h2>
+            ${sec.body}
+          </section>
+        `).join("");
+      }
+
+      document.getElementById("btnEn").addEventListener("click", () => { lang = "en"; render(); });
+      document.getElementById("btnHi").addEventListener("click", () => { lang = "hi"; render(); });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

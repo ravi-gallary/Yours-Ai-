@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yours AI — Train Your AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4EDE2;
+      --paper: #FBF7F0;
+      --paper-2: #F6EFE4;
+      --ink: #2E2A26;
+      --muted: #7A7066;
+      --line: #E4D9C8;
+      --terra: #C8643C;
+      --terra-d: #A94E2B;
+      --sage: #9DB09A;
+      --sage-d: #5F7A5E;
+      --sand: #E9D9BE;
+      --slate: #34403F;
+      --serif: "Fraunces", Georgia, "Noto Sans Devanagari", serif;
+      --sans: "DM Sans", "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+      --hand: "Caveat", "Noto Sans Devanagari", cursive;
+      --clay: 0 14px 26px -14px rgba(94, 64, 38, .32), 0 3px 8px rgba(94, 64, 38, .08), inset 0 2px 0 rgba(255, 255, 255, .85), inset 0 -4px 8px rgba(160, 120, 80, .09);
+      --clay-sm: 0 8px 16px -8px rgba(94, 64, 38, .28), inset 0 1.5px 0 rgba(255, 255, 255, .9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      font-family: var(--sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(80% 55% at 15% 5%, #F8F1E6, transparent 60%),
+        radial-gradient(70% 55% at 90% 90%, #E7DCCB, transparent 60%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* Decorative pastel blobs matching app theme */
+    .blob {
+      position: fixed;
+      border-radius: 50% 45% 55% 48%;
+      filter: blur(4px);
+      opacity: .48;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .b1 { width: 320px; height: 320px; background: var(--sand); top: -110px; right: -90px; }
+    .b2 { width: 240px; height: 240px; background: #CFDACB; bottom: 8%; left: -90px; }
+    .b3 { width: 260px; height: 260px; background: #F0CDBB; bottom: -100px; right: -70px; opacity: .38; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 120px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 6px 4px 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--sage-d);
+      box-shadow: 0 0 0 4px rgba(95, 122, 94, .2);
+    }
+    .brand-sub {
+      font-family: var(--hand);
+      font-size: 20px;
+      color: var(--sage-d);
+      transform: rotate(-2deg);
+      margin-left: 2px;
+    }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 8px 8px 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.8vw, 42px);
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      color: var(--terra);
+      font-style: italic;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 580px;
+      margin: 10px auto 0;
+      line-height: 1.55;
+    }
+
+    /* 3-Step strip */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+    @media (max-width: 640px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: rgba(251, 247, 240, .82);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      box-shadow: 0 6px 14px -10px rgba(94, 64, 38, .22);
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #C8643C;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(169, 78, 43, .55);
+    }
+    .step-card b { display: block; font-size: 13px; color: var(--ink); }
+    .step-card span { color: var(--muted); font-size: 12px; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--paper);
+      border-radius: 24px;
+      padding: 18px 20px;
+      box-shadow: var(--clay);
+      margin-bottom: 16px;
+      border: 1px solid rgba(228, 217, 200, .65);
+    }
+    @media (max-width: 560px) {
+      .card { padding: 16px; border-radius: 22px; }
+    }
+
+    /* Account Type Switcher */
+    .type-switch-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--paper-2);
+      padding: 6px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+    }
+    .type-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px;
+      border-radius: 15px;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .22s ease;
+    }
+    .type-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 11.5px;
+      opacity: .85;
+      margin-top: 2px;
+    }
+    .type-btn[aria-pressed="true"] {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--clay-sm);
+    }
+    .type-btn[aria-pressed="true"] .t-icon {
+      transform: scale(1.1);
+    }
+    .t-icon {
+      font-size: 20px;
+      transition: transform .2s ease;
+    }
+
+    /* Channel strip */
+    .channel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+    .chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      color: var(--muted);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage-d);
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--slate);
+      color: #fff;
+      border-color: var(--slate);
+    }
+    .chip[aria-pressed="true"] .dot {
+      background: #A6D49F;
+    }
+    .apply-all-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sage-d);
+      cursor: pointer;
+      user-select: none;
+    }
+    .apply-all-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--sage-d);
+      cursor: pointer;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: #EFE3D2;
+      color: var(--terra-d);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.in { background: #E6EFE4; color: #3F5E3E; }
+    .badge.out { background: #F6DFD2; color: var(--terra-d); }
+
+    /* Form Inputs */
+    label.field {
+      display: block;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    label.field:last-child { margin-bottom: 0; }
+    label.field .hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 11.8px;
+      margin-left: 4px;
+    }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #FFFDF9;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13.5px;
+      line-height: 1.45;
+      transition: border-color .18s, box-shadow .18s;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--terra);
+      box-shadow: 0 0 0 3px rgba(200, 100, 60, .14);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--terra-d);
+      font: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 12px -6px rgba(94, 64, 38, .25), inset 0 1.5px 0 #fff;
+      transition: transform .15s, opacity .15s, background .15s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn.solid {
+      background: var(--terra);
+      color: #fff;
+      border-color: var(--terra);
+      box-shadow: 0 10px 18px -8px rgba(169, 78, 43, .6), inset 0 1.5px 0 rgba(255, 255, 255, .28);
+    }
+    .btn.sage {
+      background: var(--sage-d);
+      color: #fff;
+      border-color: var(--sage-d);
+      box-shadow: 0 8px 14px -7px rgba(52, 64, 63, .45), inset 0 1.5px 0 rgba(255, 255, 255, .22);
+    }
+    .btn.ghost {
+      background: var(--paper-2);
+      color: var(--ink);
+      box-shadow: none;
+    }
+    .btn.block { width: 100%; }
+    .btn.lg { padding: 13px 22px; font-size: 14.5px; }
+
+    /* Inline add row */
+    .add-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .add-row input { margin-top: 0; }
+    @media (max-width: 520px) {
+      .add-row { flex-direction: column; align-items: stretch; }
+    }
+
+    /* Item list pills */
+    .item-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .empty-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--paper-2);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+    .item-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFDF9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .item-main { flex: 1; min-width: 0; }
+    .item-main b { display: block; font-size: 13.5px; word-break: break-word; }
+    .item-main small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-word; }
+    .qty-ctrl { display: flex; gap: 4px; align-items: center; }
+    .qbtn, .del-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .del-btn { color: #B43D2C; background: #FBEAE5; border-color: #F0CFC5; font-size: 12px; }
+
+    /* Policy Note */
+    .policy-note {
+      background: #F6E9DE;
+      border: 1px solid #EBD4C1;
+      color: #6B3C24;
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 12.2px;
+      line-height: 1.5;
+      margin: 10px 0 12px;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(251, 247, 240, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    .sticky-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sticky-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .sticky-meta b { color: var(--ink); }
+    .sticky-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    @media (max-width: 560px) {
+      .sticky-meta { display: none; }
+      .sticky-btns { width: 100%; justify-content: stretch; }
+      .sticky-btns .btn.solid { flex: 1; }
+    }
+
+    /* Quick Templates */
+    .tmpl-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .tmpl-chip {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FFFDF9;
+      color: var(--sage-d);
+      cursor: pointer;
+    }
+    .tmpl-chip:hover { background: #E6EFE4; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translate(-50%, -18px);
+      background: var(--slate);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, .4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all .24s ease;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(46, 42, 38, .48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(680px, 100%);
+      max-height: 86vh;
+      background: var(--paper);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 28px 60px -18px rgba(46, 42, 38, .45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-head h3 {
+      font-family: var(--serif);
+      font-size: 19px;
+    }
+    .json-pre {
+      background: #23201D;
+      color: #EFE5D5;
+      padding: 14px;
+      border-radius: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow: auto;
+      max-height: 52vh;
+      white-space: pre;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Progress meter */
+    .progress-wrap {
+      margin-top: 12px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 7px;
+      background: #E8DEC9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage-d), var(--terra));
+      border-radius: 999px;
+      transition: width .3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="wrap">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Yours.<em style="color:var(--terra);font-style:italic;">ai</em></span>
+        <span class="brand-sub">Train AI Studio</span>
+      </div>
+      <div class="top-actions">
+        <input type="file" id="importJsonInput" accept=".json,application/json,text/plain" class="hidden" />
+        <button type="button" class="btn ghost" id="importBtn">📤 Purani File Load Karein</button>
+        <button type="button" class="btn ghost" id="resetBtn">🗑 Clear</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Apna <em>AI Assistant</em> yahin train karein</h1>
+      <p>Normal User ya Business select karein, apne baare mein saari jaankari bharein, aur <b>yours_ai_training_data.json</b> download karke seedha <b>Yours AI App → Details → Upload AI Data</b> mein daal dein.</p>
+    </section>
+
+    <!-- 3-Step Guide -->
+    <div class="steps">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <div><b>Type Select Karein</b><span>Normal User ya Business mode chuno</span></div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <div><b>AI Ko Train Karein</b><span>Details, Q&amp;A, Stock &amp; Refusal bharein</span></div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <div><b>Download &amp; Upload</b><span>JSON file ko App mein upload kar dein</span></div>
+      </div>
+    </div>
+
+    <!-- Account Type & Channel Selector Card -->
+    <div class="card">
+      <div class="type-switch-wrap" role="group" aria-label="Account Type Select">
+        <button type="button" class="type-btn" id="typeUserBtn" aria-pressed="true">
+          <span class="t-icon">👤</span>
+          <span>Normal User<small>Personal AI Auto-Reply</small></span>
+        </button>
+        <button type="button" class="type-btn" id="typeBizBtn" aria-pressed="false">
+          <span class="t-icon">🏢</span>
+          <span>Business<small>Shop / Leads / Offers / Stock</small></span>
+        </button>
+      </div>
+
+      <div class="channel-bar">
+        <div class="chips" id="channelChips"></div>
+        <label class="apply-all-label">
+          <input type="checkbox" id="applyAllToggle" checked />
+          <span>Sabhi 6 channels par apply karein</span>
+        </label>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressLabel">AI Training Progress</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: Basic Info (Dynamic labels for Normal User vs Business) -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="step-badge">1</span>
+          <span id="sec1Title">Aapki Personal Jaankari</span>
+        </div>
+        <span class="badge in" id="activeModeBadge">Normal User</span>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span id="lblName">Aapka Naam</span>
+          <input id="bizName" type="text" placeholder="जैसे: Ravi Kishan" />
+        </label>
+        <label class="field">
+          <span id="lblType">Aapka Kaam / Profession</span>
+          <input id="bizType" type="text" placeholder="जैसे: Student, Developer, Freelancer" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span id="lblDesc">Chhoti Jaankari / Bio &amp; Timing</span>
+        <textarea id="bizDesc" rows="3" placeholder="जैसे: मैं सुबह 10 से शाम 6 बजे तक ऑफिस/क्लास में रहता हूँ। ज़रूरी होने पर शाम 7 बजे के बाद कॉल कर सकते हैं।"></textarea>
+      </label>
+
+      <div class="tmpl-row" id="quickTemplates"></div>
+    </div>
+
+    <!-- SECTION 2 (BUSINESS ONLY): Offers -->
+    <div class="card hidden" id="offersCard">
+      <div class="sec-head">
+        <div class="sec-title"><span class="step-badge">2</span><span>Active Offers (ऑफर्स जोड़ें)</span></div>
+        <span id="offerCount" class="badge in">0 ऑफर्स</span>
+      </div>
+      <div class="add-row">
+        <input id="newOffer" type="text" placeholder="जैसे: Diwali Special 20% Off on all Gift Items" />
+        <button class="btn sage" id="addOfferBtn" type="button">+ जोड़ें</button>
+      </div>
+      <div class="item-list" id="offerList"></div>
+    </div>
+
+    <!-- SECTION 3 (BUSINESS ONLY): Stock -->
+    <div class="card hidden" id="stockCard">
+      <div class="sec-head">
+        <div class="sec-title"><span class="step-badge">3</span><span>Business Stock &amp; Pricing (स्टॉक जोड़ें)</span></div>
+        <span id="stockSummary" class="badge in">0/0 उपलब्ध</span>
+      </div>
+      <div class="grid-3">
+        <label class="field" style="margin-bottom:0">Product / Service Naam
+          <input id="newStockName" type="text" placeholder="जैसे: Custom Coffee Mug" />
+        </label>
+        <label class="field" style="margin-bottom:0">Price (₹)
+          <input id="newStockPrice" type="number" min="0" placeholder="299" />
+        </label>
+        <label class="field" style="margin-bottom:0">Qty (0 = Out)
+          <input id="newStockQty" type="number" min="0" placeholder="10" />
+        </label>
+      </div>
+      <button class="btn sage block" id="addStockBtn" type="button" style="margin-top:10px;">+ Stock Item Jodein</button>
+      <div class="item-list" id="stockList"></div>
+    </div>
+
+    <!-- SECTION: All Details & Custom Q&A -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="step-badge" id="qaStepNum">2</span>
+          <span>All Details &amp; Custom Keyword Q&amp;A</span>
+        </div>
+        <span id="qaCount" class="badge in">0 नियम</span>
+      </div>
+
+      <label class="field">
+        <span id="lblAllDetails">All Details (jab aap busy / offline ho to AI kya bole)</span>
+        <textarea id="allDetails" rows="3" placeholder="जैसे: अगर कोई पूछे कहाँ हो तो बोलो अभी बाहर/व्यस्त हूँ। कॉल के लिए पूछे तो बोलो शाम 7 बजे बात होगी।"></textarea>
+      </label>
+
+      <div style="margin-top:10px;padding-top:12px;border-top:1px solid var(--line);">
+        <label class="field" style="margin-bottom:8px;">
+          <span>Custom Sawaal-Jawaab Rule Jodein</span>
+          <span class="hint">(comma se keywords alag likhein)</span>
+        </label>
+        <div class="grid-2">
+          <input id="newQaKey" type="text" placeholder="Keywords: hello, hi, namaste" style="margin-top:0;" />
+          <input id="newQaAns" type="text" placeholder="AI Reply: नमस्ते! अभी व्यस्त हूँ, थोड़ी देर में बात करता हूँ।" style="margin-top:0;" />
+        </div>
+        <button class="btn sage block" id="addQaBtn" type="button" style="margin-top:10px;">+ Q&amp;A Rule Jodein</button>
+        <div class="item-list" id="qaList"></div>
+      </div>
+    </div>
+
+    <!-- SECTION: Train Your AI (Long Knowledge Base) -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="step-badge" id="trainStepNum">3</span>
+          <span>Train Your AI <span style="font-weight:400;color:var(--muted);font-size:13px;">(Lambi Jaankari)</span></span>
+        </div>
+        <span id="trainCount" class="badge in">0 अक्षर</span>
+      </div>
+
+      <label class="field">
+        <span id="lblTrain">Apne baare mein poori jaankari likhein — AI isse padhkar hi reply karega</span>
+        <textarea id="trainAiText" rows="7" placeholder="यहाँ अपना पूरा रूटीन, दोस्तों/परिवार से बात करने का तरीका, आप कहाँ पढ़ते/काम करते हैं, किस बात पर क्या जवाब देना है, आपकी पसंद-नापसंद और ज़रूरी बातें लिखें..."></textarea>
+      </label>
+    </div>
+
+    <!-- SECTION: Strict Refusal Policy & Direct Download -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="step-badge" id="refStepNum">4</span>
+          <span>Strict Refusal Policy</span>
+        </div>
+        <span class="badge in">App Compatible ✓</span>
+      </div>
+
+      <label class="field">
+        <span>Anjaan sawaal par AI kya message bheje</span>
+        <input id="refusalMsg" type="text" value="क्षमा करें, अभी मैं उपलब्ध नहीं हूँ। कृपया अपना संदेश छोड़ दें।" />
+      </label>
+
+      <div class="policy-note" id="policyNote">
+        <b>Strict Policy:</b> AI sirf aapke diye gaye Name, Role, Bio, All Details, Keywords aur Train Your AI data ke aadhaar par hi jawab dega.
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn solid lg" id="downloadBtnMain" style="flex:1;min-width:220px;">📥 Download AI Data (.json)</button>
+        <button type="button" class="btn ghost lg" id="previewBtnMain">👁 Preview JSON</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;">
+        Download hone ke baad <b>Yours AI App → Details → Upload AI Data</b> par click karke yahi file select karein.
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-meta">
+        Mode: <b id="stickyModeTxt">Normal User</b> • File: <b>yours_ai_training_data.json</b>
+      </div>
+      <div class="sticky-btns">
+        <button type="button" class="btn ghost" id="previewBtnSticky">👁 Preview</button>
+        <button type="button" class="btn solid" id="downloadBtnSticky">📥 Download AI Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON Preview Modal -->
+  <div class="modal-bg" id="previewModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>AI Training JSON Preview</h3>
+        <button type="button" class="del-btn" id="closePreviewBtn" aria-label="Close">✕</button>
+      </div>
+      <pre class="json-pre" id="jsonPreviewPre"></pre>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="copyJsonBtn">📋 Copy JSON</button>
+        <button type="button" class="btn solid" id="downloadFromModalBtn">📥 Download File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div class="modal-bg" id="resetModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>Saara Data Clear Karein?</h3>
+        <button type="button" class="del-btn" id="closeResetBtn" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.5;">Isse is browser mein save kiya hua aapka current form data reset ho jayega. Agar backup chahiye to pehle Download kar lein.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="btn solid" id="confirmResetBtn">Haan, Clear Karein</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function() {
+      const STORAGE_KEY = "yours_ai_train_studio_v1";
+      const CHANNELS = [
+        { id: "whatsapp", name: "WhatsApp" },
+        { id: "whatsapp_biz", name: "WA Business" },
+        { id: "instagram", name: "Instagram" },
+        { id: "facebook", name: "Facebook" },
+        { id: "gmail", name: "Gmail" },
+        { id: "sms", name: "SMS" }
+      ];
+
+      function emptyChannel(mode) {
+        return {
+          bizName: "",
+          bizType: "",
+          bizDesc: "",
+          offers: [],
+          stock: [],
+          allDetails: "",
+          trainAi: "",
+          qa: [],
+          refusal: mode === "business"
+            ? "क्षमा करें, मुझे इस विषय में जानकारी नहीं है। कृपया अधिक सहायता के लिए थोड़ा इंतज़ार करें।"
+            : "क्षमा करें, अभी मैं उपलब्ध नहीं हूँ। कृपया अपना संदेश छोड़ दें।"
+        };
+      }
+
+      function createDefaultState(mode) {
+        const prompts = {};
+        CHANNELS.forEach(c => { prompts[c.id] = emptyChannel(mode); });
+        return {
+          accountType: mode,
+          selectedChannel: "whatsapp",
+          applyAll: true,
+          prompts
+        };
+      }
+
+      let state = createDefaultState("user");
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.prompts) {
+          state = Object.assign(createDefaultState(saved.accountType || "user"), saved);
+          CHANNELS.forEach(c => {
+            if (!state.prompts[c.id]) state.prompts[c.id] = emptyChannel(state.accountType);
+          });
+        }
+      } catch {}
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function getCurrent() {
+        if (!state.prompts[state.selectedChannel]) {
+          state.prompts[state.selectedChannel] = emptyChannel(state.accountType);
+        }
+        return state.prompts[state.selectedChannel];
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, m => (
+          { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]
+        ));
+      }
+
+      function syncInputsToState() {
+        const cur = getCurrent();
+        cur.bizName = document.getElementById("bizName").value.trim();
+        cur.bizType = document.getElementById("bizType").value.trim();
+        cur.bizDesc = document.getElementById("bizDesc").value.trim();
+        cur.allDetails = document.getElementById("allDetails").value.trim();
+        cur.trainAi = document.getElementById("trainAiText").value.trim();
+        cur.refusal = document.getElementById("refusalMsg").value.trim() || emptyChannel(state.accountType).refusal;
+
+        if (state.applyAll) {
+          CHANNELS.forEach(c => {
+            if (c.id !== state.selectedChannel) {
+              state.prompts[c.id] = JSON.parse(JSON.stringify(cur));
+            }
+          });
+        }
+        saveState();
+        updateProgress();
+      }
+
+      function updateTrainCount() {
+        const len = document.getElementById("trainAiText").value.length;
+        document.getElementById("trainCount").textContent = `${len} अक्षर`;
+      }
+
+      function updateProgress() {
+        const cur = getCurrent();
+        let score = 0;
+        const total = state.accountType === "business" ? 7 : 5;
+        if (cur.bizName) score++;
+        if (cur.bizType) score++;
+        if (cur.bizDesc) score++;
+        if (cur.allDetails || cur.trainAi) score++;
+        if ((cur.qa || []).length > 0) score++;
+        if (state.accountType === "business") {
+          if ((cur.offers || []).length > 0) score++;
+          if ((cur.stock || []).length > 0) score++;
+        }
+        const pct = Math.round((score / total) * 100);
+        document.getElementById("progressFill").style.width = `${pct}%`;
+        document.getElementById("progressPct").textContent = `${pct}%`;
+        document.getElementById("progressLabel").textContent = pct === 100
+          ? "AI Fully Trained ✓ — Ab Download karein!"
+          : `AI Training Progress (${score}/${total} sections ready)`;
+      }
+
+      function renderChannels() {
+        const wrap = document.getElementById("channelChips");
+        wrap.innerHTML = "";
+        CHANNELS.forEach(ch => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip";
+          btn.setAttribute("aria-pressed", ch.id === state.selectedChannel);
+          btn.innerHTML = `<span class="dot"></span><span>${ch.name}</span>`;
+          btn.addEventListener("click", () => {
+            syncInputsToState();
+            state.selectedChannel = ch.id;
+            renderChannels();
+            loadForm();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderTemplates() {
+        const box = document.getElementById("quickTemplates");
+        const items = state.accountType === "business"
+          ? [
+              { label: "🛍 Gift Shop Sample", fill: () => applySample("biz_gift") },
+              { label: "💻 Agency / Freelancer Sample", fill: () => applySample("biz_agency") }
+            ]
+          : [
+              { label: "🎓 Student Sample", fill: () => applySample("user_student") },
+              { label: "💼 Job / Office Sample", fill: () => applySample("user_job") }
+            ];
+        box.innerHTML = `<span style="font-size:11.5px;color:var(--muted);align-self:center;">Quick Sample:</span>`;
+        items.forEach(it => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tmpl-chip";
+          b.textContent = it.label;
+          b.addEventListener("click", it.fill);
+          box.appendChild(b);
+        });
+      }
+
+      function applySample(kind) {
+        const cur = getCurrent();
+        if (kind === "user_student") {
+          cur.bizName = "Aarav Sharma";
+          cur.bizType = "College Student (B.Tech)";
+          cur.bizDesc = "Subah 9 se shaam 4 baje tak college classes hoti hain. Urgent call shaam 5 ke baad karein.";
+          cur.allDetails = "Agar koi puche kahan ho to bolna college class mein hoon. Notes ya PDF ke liye puche to bolna shaam ko bhej dunga.";
+          cur.trainAi = "Mera baat karne ka style friendly aur simple Hinglish hai. Doston se normal casual tone mein baat karo aur family se respectful Hindi mein. Raat 11 baje ke baad so jata hoon, isliye subah reply karne ka message do.";
+          cur.qa = [
+            { q: "hello, hi, hey", a: "Hi! Abhi class/busy hoon, free hote hi reply karta hoon." },
+            { q: "call, phone", a: "Abhi call receive nahi kar paunga, shaam 5 baje ke baad call kar lena." }
+          ];
+          cur.refusal = "Sorry, abhi main available nahi hoon. Apna message chhod dein, free hote hi reply karunga.";
+        } else if (kind === "user_job") {
+          cur.bizName = "Priya Verma";
+          cur.bizType = "Software Engineer";
+          cur.bizDesc = "Office hours Mon-Fri 10 AM to 7 PM. Urgent kaam ke liye email drop karein.";
+          cur.allDetails = "Meeting ke dauran calls attend nahi karti. Agar koi personal kaam bole to bolna 7 PM ke baad baat hogi.";
+          cur.trainAi = "Polite aur short professional tone use karo. Office hours mein busy hone ka update do. Kisi ko bank details, OTP ya private address kabhi share mat karo.";
+          cur.qa = [
+            { q: "hi, hello, namaste", a: "Hello! Abhi office work mein busy hoon, thodi der mein reply karti hoon." },
+            { q: "free ho, busy", a: "Haan abhi kaam chal raha hai, shaam 7 baje ke baad baat karte hain." }
+          ];
+          cur.refusal = "Abhi main meeting/work mein hoon. Kripya apna message chhod dein.";
+        } else if (kind === "biz_gift") {
+          cur.bizName = "RK Digital & Gift Studio";
+          cur.bizType = "Customized Gifts & Printing";
+          cur.bizDesc = "Shop time: 10 AM - 8 PM (Mon-Sat). Custom photo mug, t-shirt, frames & home delivery available.";
+          cur.offers = ["Prepaid order par 10% Instant Discount", "₹999 se upar Free Delivery"];
+          cur.stock = [
+            { name: "Custom Photo Mug", price: 299, qty: 15 },
+            { name: "LED Photo Frame", price: 699, qty: 8 },
+            { name: "Magic Cushion", price: 499, qty: 0 }
+          ];
+          cur.allDetails = "Owner abhi meeting mein ho to bolna sir jald hi aapse contact karenge. Order confirm karne ke liye photo aur address maang lena.";
+          cur.trainAi = "Delivery 3-5 working days mein hoti hai. UPI payment accepted hai. Magic Cushion abhi out of stock hai, customer ko alternative LED Frame suggest karo. Polite Hindi/Hinglish mein short jawab do.";
+          cur.qa = [
+            { q: "price, rate, kitne ka", a: "Custom Mug ₹299 aur LED Photo Frame ₹699 se start hai. Aapko kaunsa product chahiye?" },
+            { q: "timing, open, kab khulta", a: "Hamari shop Monday se Saturday subah 10 baje se raat 8 baje tak open rehti hai." }
+          ];
+          cur.refusal = "Maaf kijiye, is subject par mujhe exact jankari nahi hai. Hamari team jald hi aapko reply karegi.";
+        } else if (kind === "biz_agency") {
+          cur.bizName = "Yours Digital Labs";
+          cur.bizType = "Website & App Development";
+          cur.bizDesc = "Modern websites, Android apps aur AI automation banate hain. Support hours: 10 AM - 7 PM.";
+          cur.offers = ["First website package par Free Logo + 1 Month Support"];
+          cur.stock = [
+            { name: "Business Website Package", price: 7999, qty: 5 },
+            { name: "Android App Development", price: 14999, qty: 3 }
+          ];
+          cur.allDetails = "Client se project requirement, budget range aur phone number maango taaki team call schedule kar sake.";
+          cur.trainAi = "Warm professional Hinglish tone rakho. Exact custom quote ke liye client ko free consultation call offer karo. Koi bhi confidential internal password ya client data share mat karo.";
+          cur.qa = [
+            { q: "website, app, price", a: "Business website ₹7,999 aur Android app ₹14,999 se start hota hai. Aap kis type ka project banwana chahte hain?" },
+            { q: "contact, call", a: "Apna naam aur requirement yahan bhej dein, hamari team office hours (10 AM - 7 PM) mein call kar legi." }
+          ];
+          cur.refusal = "Is vishay par hamari team aapko exact details degi. Kripya apna requirement share kar dein.";
+        }
+        syncCurrentToAllIfNeeded(cur);
+        loadForm();
+        showToast("Sample data load ho gaya — edit karke Download karein ✓");
+      }
+
+      function syncCurrentToAllIfNeeded(cur) {
+        if (state.applyAll) {
+          CHANNELS.forEach(c => {
+            if (c.id !== state.selectedChannel) {
+              state.prompts[c.id] = JSON.parse(JSON.stringify(cur));
+            }
+          });
+        }
+        saveState();
+      }
+
+      function applyModeUI() {
+        const isBiz = state.accountType === "business";
+        document.getElementById("typeUserBtn").setAttribute("aria-pressed", !isBiz);
+        document.getElementById("typeBizBtn").setAttribute("aria-pressed", isBiz);
+        document.getElementById("offersCard").classList.toggle("hidden", !isBiz);
+        document.getElementById("stockCard").classList.toggle("hidden", !isBiz);
+        document.getElementById("activeModeBadge").textContent = isBiz ? "Business" : "Normal User";
+        document.getElementById("stickyModeTxt").textContent = isBiz ? "Business" : "Normal User";
+
+        if (isBiz) {
+          document.getElementById("sec1Title").textContent = "Business Basic Jaankari";
+          document.getElementById("lblName").textContent = "Business / Shop Ka Naam";
+          document.getElementById("bizName").placeholder = "जैसे: RK Digital & Gift Studio";
+          document.getElementById("lblType").textContent = "Business Category / Type";
+          document.getElementById("bizType").placeholder = "जैसे: Customized Gifts, Electronics, Clothing...";
+          document.getElementById("lblDesc").textContent = "Shop Ki Khaasiyat, Timing, Address & Delivery";
+          document.getElementById("bizDesc").placeholder = "शॉप का समय, पता, डिलीवरी नियम और मुख्य जानकारी लिखें...";
+          document.getElementById("lblAllDetails").textContent = "Owner All Details (owner busy hone par AI kya bole)";
+          document.getElementById("lblTrain").textContent = "Apne business ki poori aur lambi jaankari likhein";
+          document.getElementById("trainAiText").placeholder = "डिलीवरी चार्ज, रिटर्न पॉलिसी, बल्क ऑर्डर नियम, पेमेंट तरीके, ग्राहकों से बात करने का अंदाज़ लिखें...";
+          document.getElementById("qaStepNum").textContent = "4";
+          document.getElementById("trainStepNum").textContent = "5";
+          document.getElementById("refStepNum").textContent = "6";
+          document.getElementById("policyNote").innerHTML = '<b>Strict Refusal Policy:</b> AI sirf aapke business info, offers, stock data (qty 0 = Out of Stock), Q&amp;A aur Train AI data ke aadhaar par hi jawab dega.';
+        } else {
+          document.getElementById("sec1Title").textContent = "Aapki Personal Jaankari";
+          document.getElementById("lblName").textContent = "Aapka Naam";
+          document.getElementById("bizName").placeholder = "जैसे: Ravi Kishan";
+          document.getElementById("lblType").textContent = "Aapka Kaam / Profession";
+          document.getElementById("bizType").placeholder = "जैसे: Student, Software Developer, Freelancer, Job...";
+          document.getElementById("lblDesc").textContent = "Chhoti Jaankari / Bio & Timing";
+          document.getElementById("bizDesc").placeholder = "जैसे: मैं सुबह 10 से शाम 6 बजे तक ऑफिस/क्लास में रहता हूँ। ज़रूरी होने पर शाम 7 बजे के बाद कॉल कर सकते हैं।";
+          document.getElementById("lblAllDetails").textContent = "All Details (jab aap busy / offline ho to AI kya bole)";
+          document.getElementById("lblTrain").textContent = "Apne baare mein poori jaankari likhein — AI isse padhkar hi reply karega";
+          document.getElementById("trainAiText").placeholder = "यहाँ अपना पूरा रूटीन, दोस्तों/परिवार से बात करने का तरीका, आप कहाँ पढ़ते/काम करते हैं, किस बात पर क्या जवाब देना है और ज़रूरी बातें लिखें...";
+          document.getElementById("qaStepNum").textContent = "2";
+          document.getElementById("trainStepNum").textContent = "3";
+          document.getElementById("refStepNum").textContent = "4";
+          document.getElementById("policyNote").innerHTML = '<b>Strict Policy:</b> AI sirf aapke diye gaye Name, Role, Bio, All Details, Keywords aur Train Your AI data ke aadhaar par hi jawab dega.';
+        }
+        renderTemplates();
+        updateProgress();
+      }
+
+      function renderOffers() {
+        const cur = getCurrent();
+        if (!Array.isArray(cur.offers)) cur.offers = [];
+        document.getElementById("offerCount").textContent = `${cur.offers.length} ऑफर्स`;
+        const list = document.getElementById("offerList");
+        if (!cur.offers.length) {
+          list.innerHTML = `<div class="empty-note">Abhi koi offer add nahi hai. Upar se naya offer jodein.</div>`;
+          return;
+        }
+        list.innerHTML = "";
+        cur.offers.forEach((off, idx) => {
+          const row = document.createElement("div");
+          row.className = "item-pill";
+          row.innerHTML = `
+            <div class="item-main"><b>${escapeHtml(off)}</b></div>
+            <button type="button" class="del-btn" aria-label="Remove">✕</button>
+          `;
+          row.querySelector(".del-btn").addEventListener("click", () => {
+            cur.offers.splice(idx, 1);
+            syncCurrentToAllIfNeeded(cur);
+            renderOffers();
+            updateProgress();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function renderStock() {
+        const cur = getCurrent();
+        if (!Array.isArray(cur.stock)) cur.stock = [];
+        const inCount = cur.stock.filter(s => Number(s.qty) > 0).length;
+        document.getElementById("stockSummary").textContent = `${inCount}/${cur.stock.length} उपलब्ध`;
+        const list = document.getElementById("stockList");
+        if (!cur.stock.length) {
+          list.innerHTML = `<div class="empty-note">Abhi koi stock item nahi hai. Upar se product/service jodein.</div>`;
+          return;
+        }
+        list.innerHTML = "";
+        cur.stock.forEach((st, idx) => {
+          const available = Number(st.qty) > 0;
+          const row = document.createElement("div");
+          row.className = "item-pill";
+          row.innerHTML = `
+            <div class="item-main">
+              <b>${escapeHtml(st.name)}</b>
+              <small>${st.price ? `Price: ₹${escapeHtml(st.price)} • ` : ""}${available ? `Available Qty: ${st.qty}` : "Out of Stock (0)"}</small>
+            </div>
+            <span class="badge ${available ? "in" : "out"}">${available ? "In Stock" : "Out"}</span>
+            <div class="qty-ctrl">
+              <button type="button" class="qbtn minus" aria-label="Decrease">−</button>
+              <button type="button" class="qbtn plus" aria-label="Increase">+</button>
+            </div>
+            <button type="button" class="del-btn" aria-label="Remove">✕</button>
+          `;
+          row.querySelector(".minus").addEventListener("click", () => {
+            st.qty = Math.max(0, Number(st.qty) - 1);
+            syncCurrentToAllIfNeeded(cur);
+            renderStock();
+          });
+          row.querySelector(".plus").addEventListener("click", () => {
+            st.qty = Number(st.qty) + 1;
+            syncCurrentToAllIfNeeded(cur);
+            renderStock();
+          });
+          row.querySelector(".del-btn").addEventListener("click", () => {
+            cur.stock.splice(idx, 1);
+            syncCurrentToAllIfNeeded(cur);
+            renderStock();
+            updateProgress();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function renderQa() {
+        const cur = getCurrent();
+        if (!Array.isArray(cur.qa)) cur.qa = [];
+        document.getElementById("qaCount").textContent = `${cur.qa.length} नियम`;
+        const list = document.getElementById("qaList");
+        if (!cur.qa.length) {
+          list.innerHTML = `<div class="empty-note">Abhi koi custom Q&amp;A rule nahi juda hai.</div>`;
+          return;
+        }
+        list.innerHTML = "";
+        cur.qa.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "item-pill";
+          row.innerHTML = `
+            <div class="item-main">
+              <b>Q: ${escapeHtml(item.q)}</b>
+              <small>A: ${escapeHtml(item.a)}</small>
+            </div>
+            <button type="button" class="del-btn" aria-label="Remove">✕</button>
+          `;
+          row.querySelector(".del-btn").addEventListener("click", () => {
+            cur.qa.splice(idx, 1);
+            syncCurrentToAllIfNeeded(cur);
+            renderQa();
+            updateProgress();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function loadForm() {
+        const cur = getCurrent();
+        document.getElementById("bizName").value = cur.bizName || "";
+        document.getElementById("bizType").value = cur.bizType || "";
+        document.getElementById("bizDesc").value = cur.bizDesc || "";
+        document.getElementById("allDetails").value = cur.allDetails || "";
+        document.getElementById("trainAiText").value = cur.trainAi || "";
+        document.getElementById("refusalMsg").value = cur.refusal || emptyChannel(state.accountType).refusal;
+        document.getElementById("applyAllToggle").checked = !!state.applyAll;
+        updateTrainCount();
+        renderOffers();
+        renderStock();
+        renderQa();
+        updateProgress();
+      }
+
+      function buildExportPayload() {
+        syncInputsToState();
+        const promptsOut = {};
+        const src = getCurrent();
+        CHANNELS.forEach(c => {
+          const chObj = state.applyAll ? src : (state.prompts[c.id] || src);
+          const combinedDetails = [
+            chObj.allDetails || "",
+            chObj.trainAi ? (`\n[TRAIN YOUR AI]:\n${chObj.trainAi}`) : ""
+          ].filter(Boolean).join("\n").trim();
+
+          promptsOut[c.id] = {
+            bizName: chObj.bizName || "",
+            bizType: chObj.bizType || "",
+            bizDesc: chObj.bizDesc || "",
+            offers: Array.isArray(chObj.offers) ? chObj.offers : [],
+            stock: Array.isArray(chObj.stock) ? chObj.stock : [],
+            allDetails: combinedDetails,
+            trainAi: chObj.trainAi || "",
+            qa: Array.isArray(chObj.qa) ? chObj.qa : [],
+            refusal: chObj.refusal || emptyChannel(state.accountType).refusal
+          };
+        });
+        return {
+          app: "Yours AI",
+          version: "2.6.0",
+          accountType: state.accountType,
+          exportedAt: new Date().toISOString(),
+          prompts: promptsOut
+        };
+      }
+
+      function downloadJson() {
+        const cur = getCurrent();
+        if (!cur.bizName && !cur.bizDesc && !cur.allDetails && !cur.trainAi && !cur.qa.length) {
+          showToast("Pehle kam se kam Naam ya Details bhar lein!");
+          return;
+        }
+        const payload = JSON.stringify(buildExportPayload(), null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "yours_ai_training_data.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Downloaded: yours_ai_training_data.json ✓");
+      }
+
+      function openPreview() {
+        const json = JSON.stringify(buildExportPayload(), null, 2);
+        document.getElementById("jsonPreviewPre").textContent = json;
+        document.getElementById("previewModal").classList.add("open");
+      }
+
+      function copyPreviewJson() {
+        const text = document.getElementById("jsonPreviewPre").textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("JSON Copy ho gaya ✓"),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("JSON Copy ho gaya ✓");
+        } catch {
+          showToast("Copy fail hua — manual select karein");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Wire events
+      document.getElementById("typeUserBtn").addEventListener("click", () => {
+        if (state.accountType === "user") return;
+        syncInputsToState();
+        state.accountType = "user";
+        applyModeUI();
+        saveState();
+        showToast("Normal User mode active 👤");
+      });
+      document.getElementById("typeBizBtn").addEventListener("click", () => {
+        if (state.accountType === "business") return;
+        syncInputsToState();
+        state.accountType = "business";
+        applyModeUI();
+        saveState();
+        showToast("Business mode active 🏢");
+      });
+      document.getElementById("applyAllToggle").addEventListener("change", e => {
+        state.applyAll = e.target.checked;
+        if (state.applyAll) syncInputsToState();
+        saveState();
+        showToast(state.applyAll ? "Ab sabhi 6 channels sync rahenge" : "Ab har channel alag edit hoga");
+      });
+
+      ["bizName", "bizType", "bizDesc", "allDetails", "trainAiText", "refusalMsg"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+          if (id === "trainAiText") updateTrainCount();
+          syncInputsToState();
+        });
+      });
+
+      document.getElementById("addOfferBtn").addEventListener("click", () => {
+        const inp = document.getElementById("newOffer");
+        const val = inp.value.trim();
+        if (!val) { showToast("Offer text likhein"); return; }
+        const cur = getCurrent();
+        if (!Array.isArray(cur.offers)) cur.offers = [];
+        cur.offers.push(val);
+        inp.value = "";
+        syncCurrentToAllIfNeeded(cur);
+        renderOffers();
+        updateProgress();
+        showToast("Offer add ho gaya ✓");
+      });
+
+      document.getElementById("addStockBtn").addEventListener("click", () => {
+        const nInp = document.getElementById("newStockName");
+        const pInp = document.getElementById("newStockPrice");
+        const qInp = document.getElementById("newStockQty");
+        const name = nInp.value.trim();
+        if (!name) { showToast("Product/service naam likhein"); return; }
+        const price = Math.max(0, Number(pInp.value) || 0);
+        const qty = qInp.value === "" ? 1 : Math.max(0, Number(qInp.value) || 0);
+        const cur = getCurrent();
+        if (!Array.isArray(cur.stock)) cur.stock = [];
+        cur.stock.push({ name, price, qty });
+        nInp.value = "";
+        pInp.value = "";
+        qInp.value = "";
+        syncCurrentToAllIfNeeded(cur);
+        renderStock();
+        updateProgress();
+        showToast("Stock item add ho gaya ✓");
+      });
+
+      document.getElementById("addQaBtn").addEventListener("click", () => {
+        const kInp = document.getElementById("newQaKey");
+        const aInp = document.getElementById("newQaAns");
+        const q = kInp.value.trim();
+        const a = aInp.value.trim();
+        if (!q || !a) { showToast("Keywords aur AI reply dono likhein"); return; }
+        const cur = getCurrent();
+        if (!Array.isArray(cur.qa)) cur.qa = [];
+        cur.qa.push({ q, a });
+        kInp.value = "";
+        aInp.value = "";
+        syncCurrentToAllIfNeeded(cur);
+        renderQa();
+        updateProgress();
+        showToast("Q&A rule add ho gaya ✓");
+      });
+
+      // Download & Preview
+      document.getElementById("downloadBtnMain").addEventListener("click", downloadJson);
+      document.getElementById("downloadBtnSticky").addEventListener("click", downloadJson);
+      document.getElementById("downloadFromModalBtn").addEventListener("click", downloadJson);
+      document.getElementById("previewBtnMain").addEventListener("click", openPreview);
+      document.getElementById("previewBtnSticky").addEventListener("click", openPreview);
+      document.getElementById("closePreviewBtn").addEventListener("click", () => {
+        document.getElementById("previewModal").classList.remove("open");
+      });
+      document.getElementById("previewModal").addEventListener("click", e => {
+        if (e.target.id === "previewModal") e.target.classList.remove("open");
+      });
+      document.getElementById("copyJsonBtn").addEventListener("click", copyPreviewJson);
+
+      // Import existing JSON
+      document.getElementById("importBtn").addEventListener("click", () => {
+        document.getElementById("importJsonInput").click();
+      });
+      document.getElementById("importJsonInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const raw = String(reader.result || "").replace(/^\uFEFF/, "").trim();
+            const parsed = JSON.parse(raw);
+            if (parsed.accountType === "business" || parsed.accountType === "user") {
+              state.accountType = parsed.accountType;
+            }
+            const data = (parsed.prompts && typeof parsed.prompts === "object")
+              ? parsed.prompts
+              : (parsed.bizName || parsed.bizDesc || parsed.allDetails || parsed.qa)
+                ? Object.fromEntries(CHANNELS.map(c => [c.id, parsed]))
+                : parsed;
+            let loaded = 0;
+            CHANNELS.forEach(c => {
+              const obj = data[c.id];
+              if (obj && typeof obj === "object") {
+                let allD = obj.allDetails || "";
+                let tAi = obj.trainAi || "";
+                if (!tAi && allD.includes("[TRAIN YOUR AI]:")) {
+                  const parts = allD.split("[TRAIN YOUR AI]:");
+                  allD = parts[0].trim();
+                  tAi = parts.slice(1).join("[TRAIN YOUR AI]:").trim();
+                }
+                state.prompts[c.id] = {
+                  bizName: obj.bizName || "",
+                  bizType: obj.bizType || "",
+                  bizDesc: obj.bizDesc || "",
+                  offers: Array.isArray(obj.offers) ? obj.offers : [],
+                  stock: Array.isArray(obj.stock) ? obj.stock : [],
+                  allDetails: allD,
+                  trainAi: tAi,
+                  qa: Array.isArray(obj.qa) ? obj.qa : [],
+                  refusal: obj.refusal || emptyChannel(state.accountType).refusal
+                };
+                loaded++;
+              }
+            });
+            if (!loaded) { showToast("Valid Yours AI JSON nahi mila"); return; }
+            saveState();
+            applyModeUI();
+            loadForm();
+            showToast(`Purani file load ho gayi (${loaded} channels) ✓`);
+          } catch {
+            showToast("Invalid JSON file select ki hai");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Reset modal
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.add("open");
+      });
+      const closeReset = () => document.getElementById("resetModal").classList.remove("open");
+      document.getElementById("closeResetBtn").addEventListener("click", closeReset);
+      document.getElementById("cancelResetBtn").addEventListener("click", closeReset);
+      document.getElementById("resetModal").addEventListener("click", e => {
+        if (e.target.id === "resetModal") closeReset();
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", () => {
+        state = createDefaultState(state.accountType);
+        saveState();
+        loadForm();
+        closeReset();
+        showToast("Form clear ho gaya ✓");
+      });
+
+      // Initial render
+      renderChannels();
+      applyModeUI();
+      loadForm();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Yours AI — About Us &amp; Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4EDE2;
+      --paper: #FBF7F0;
+      --paper-2: #F6EFE4;
+      --ink: #2E2A26;
+      --muted: #6E645B;
+      --line: #E4D9C8;
+      --terra: #C8643C;
+      --terra-d: #A94E2B;
+      --sage: #9DB09A;
+      --sage-d: #5F7A5E;
+      --sand: #E9D9BE;
+      --slate: #34403F;
+      --serif: "Fraunces", Georgia, "Noto Sans Devanagari", serif;
+      --sans: "DM Sans", "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+      --hand: "Caveat", "Noto Sans Devanagari", cursive;
+      --clay: 0 14px 26px -14px rgba(94, 64, 38, .32), 0 3px 8px rgba(94, 64, 38, .08), inset 0 2px 0 rgba(255, 255, 255, .85), inset 0 -4px 8px rgba(160, 120, 80, .09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100%;
+      font-family: var(--sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(80% 55% at 15% 5%, #F8F1E6, transparent 60%),
+        radial-gradient(70% 55% at 90% 90%, #E7DCCB, transparent 60%),
+        var(--bg);
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    .blob { position: fixed; border-radius: 50% 45% 55% 48%; filter: blur(4px); opacity: .45; pointer-events: none; z-index: 0; }
+    .b1 { width: 320px; height: 320px; background: var(--sand); top: -110px; right: -90px; }
+    .b2 { width: 240px; height: 240px; background: #CFDACB; bottom: 8%; left: -90px; }
+    .b3 { width: 260px; height: 260px; background: #F0CDBB; bottom: -100px; right: -70px; opacity: .36; }
+
+    .wrap { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 20px 16px 72px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 2px 14px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-weight: 600; font-size: 21px; }
+    .brand-sub { font-family: var(--hand); font-size: 20px; color: var(--sage-d); transform: rotate(-2deg); }
+
+    .lang-toggle { display: inline-flex; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .lang-btn { border: 0; background: transparent; padding: 6px 13px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .18s; }
+    .lang-btn[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 4px 10px -4px rgba(94, 64, 38, .28); }
+
+    .hero { text-align: center; padding: 10px 8px 22px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(28px, 4.8vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+    .hero h1 em { color: var(--terra); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 610px; margin: 12px auto 0; }
+
+    .card { background: var(--paper); border-radius: 24px; padding: 22px 24px; box-shadow: var(--clay); border: 1px solid rgba(228, 217, 200, .7); margin-bottom: 18px; }
+    @media (max-width: 560px) { .card { padding: 18px 16px; border-radius: 20px; } }
+    .card h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+    .card p { font-size: 14.2px; color: #4A433C; margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 720px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .val-card { background: var(--paper); border-radius: 20px; padding: 17px 18px; box-shadow: var(--clay); border: 1px solid rgba(228, 217, 200, .7); }
+    .val-icon { font-size: 24px; margin-bottom: 8px; display: inline-block; }
+    .val-card b { display: block; font-size: 14.5px; margin-bottom: 4px; color: var(--ink); }
+    .val-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    .mode-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+    .mode-card b { display: block; font-size: 15px; margin-bottom: 5px; color: var(--ink); }
+    .mode-card p { font-size: 13.2px; color: #544B43; margin-bottom: 0; }
+
+    /* Contact Section */
+    .contact-divider { text-align: center; margin: 28px 0 18px; }
+    .contact-divider h2 { font-family: var(--serif); font-size: clamp(24px, 3.8vw, 34px); font-weight: 600; }
+    .contact-divider h2 em { color: var(--terra); font-style: italic; }
+    .contact-divider p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+    .info-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .info-card small { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .info-card b { font-size: 15px; color: var(--ink); word-break: break-word; }
+    .info-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--paper); color: var(--terra-d); font: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; box-shadow: 0 6px 12px -6px rgba(94, 64, 38, .25), inset 0 1.5px 0 #fff; transition: transform .15s;
+    }
+    .btn:active { transform: scale(.96); }
+    .btn.solid { background: var(--terra); color: #fff; border-color: var(--terra); box-shadow: 0 10px 18px -8px rgba(169, 78, 43, .55), inset 0 1.5px 0 rgba(255, 255, 255, .28); }
+    .btn.sage { background: var(--sage-d); color: #fff; border-color: var(--sage-d); }
+    .btn.ghost { background: var(--paper); color: var(--ink); box-shadow: none; }
+    .btn.lg { padding: 13px 24px; font-size: 14.5px; width: 100%; }
+
+    label.field { display: block; font-size: 12.8px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: #FFFDF9; color: var(--ink); font: inherit; font-size: 13.5px; transition: border-color .16s, box-shadow .16s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(200, 100, 60, .14); }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translate(-50%, -18px); background: var(--slate); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: all .22s; z-index: 120; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span>Yours.<em style="color:var(--terra);font-style:italic;">ai</em></span>
+        <span class="brand-sub">About &amp; Contact</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" id="btnHi" aria-pressed="false">Hinglish</button>
+      </div>
+    </header>
+
+    <!-- ABOUT US SECTION -->
+    <section class="hero" id="about">
+      <h1 id="heroTitle">About <em>Yours AI</em></h1>
+      <p id="heroSub"></p>
+    </section>
+
+    <div class="card">
+      <h2 id="storyHeading"></h2>
+      <p id="storyP1"></p>
+      <p id="storyP2"></p>
+    </div>
+
+    <div class="grid-3" id="valuesGrid"></div>
+
+    <div class="card">
+      <h2 id="modesHeading"></h2>
+      <div class="grid-2" id="modesGrid" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact">
+      <div class="contact-divider">
+        <h2 id="contactTitle">Contact <em>Us</em></h2>
+        <p id="contactSub"></p>
+      </div>
+
+      <div class="card">
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="info-card">
+            <small id="lblEmailCard">Support Email</small>
+            <b>support@creab.in</b>
+            <div class="info-actions">
+              <a class="btn solid" href="mailto:support@creab.in">📩 Email Us</a>
+              <button type="button" class="btn ghost" id="copyEmailBtn">📋 Copy</button>
+            </div>
+          </div>
+          <div class="info-card">
+            <small id="lblWebCard">Official Website</small>
+            <b>yours-aiii.vercel.app</b>
+            <div class="info-actions">
+              <a class="btn sage" href="https://yours-aiii.vercel.app/" target="_blank" rel="noopener">🌐 Visit Website</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm">
+          <div class="grid-2">
+            <label class="field">
+              <span id="lblName">Your Name</span>
+              <input id="cName" type="text" placeholder="Ravi Kishan" required />
+            </label>
+            <label class="field">
+              <span id="lblEmail">Your Email</span>
+              <input id="cEmail" type="email" placeholder="you@gmail.com" required />
+            </label>
+          </div>
+          <label class="field">
+            <span id="lblTopic">Topic</span>
+            <select id="cTopic">
+              <option value="General Support">General Support</option>
+              <option value="Plan & Payment Approval">Plan &amp; Payment Approval</option>
+              <option value="Setup / Permission Help">Setup / Permission Help</option>
+              <option value="Account Deletion Request">Account Deletion Request</option>
+              <option value="Business Partnership">Business Partnership</option>
+            </select>
+          </label>
+          <label class="field">
+            <span id="lblMsg">Message</span>
+            <textarea id="cMsg" rows="4" placeholder="Write your message here..." required></textarea>
+          </label>
+          <button type="submit" class="btn solid lg" id="sendBtn">✉ Send Message via Email</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Yours AI (RK Digital Labs) • Built in India 🇮🇳
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function() {
+      const CONTENT = {
+        en: {
+          heroTitle: 'About <em>Yours AI</em>',
+          heroSub: "A smart personal and business auto-reply assistant built to save your time — answering messages in your own tone, even when you are busy.",
+          storyHeading: "Our Story & Mission",
+          storyP1: "We created <b>Yours AI</b> (by <b>RK Digital Labs</b>) after seeing how much time students, professionals, and small business owners lose replying to the same everyday questions over and over again.",
+          storyP2: "Our goal is simple: give every user an easy-to-train AI assistant that speaks naturally in your preferred style, respects your exact details and boundaries, and stays completely under your control.",
+          values: [
+            { icon: "⚡", title: "Built for Everyday Speed", desc: "Set up once in a few minutes and let Yours AI handle routine messages 24/7 while you focus on real work." },
+            { icon: "🔒", title: "Privacy & Control First", desc: "You choose which channels are active, who gets blocked, and what your AI is allowed to say." },
+            { icon: "🇮🇳", title: "Made for Hinglish & Hindi", desc: "Crafted for natural everyday conversations across Hindi, Hinglish, and English without robotic replies." }
+          ],
+          modesHeading: "One App, Two Tailored Modes",
+          modes: [
+            { title: "👤 Normal User Mode", desc: "Ideal for students, job holders, and freelancers who want polite, personal replies whenever they are in class, meetings, or resting." },
+            { title: "🏢 Business Mode", desc: "Designed for shops, creators, and agencies to share product details, pricing, offers, live stock status, and lead capture automatically." }
+          ],
+          contactTitle: 'Contact <em>Us</em>',
+          contactSub: "Need help with setup, payment verification, or a business inquiry? Reach out anytime — we are happy to help.",
+          lblEmailCard: "Support Email",
+          lblWebCard: "Official Website",
+          lblName: "Your Name",
+          lblEmail: "Your Email",
+          lblTopic: "Topic",
+          lblMsg: "Message",
+          sendBtn: "✉ Send Message via Email",
+          phMsg: "Write your question or feedback here..."
+        },
+        hi: {
+          heroTitle: 'About <em>Yours AI</em>',
+          heroSub: "Ek smart personal aur business auto-reply assistant jo aapka time bachata hai — jab aap busy hon tab bhi aapke hi andaaz mein reply karta hai.",
+          storyHeading: "Hamari Kahani & Mission",
+          storyP1: "<b>Yours AI</b> (by <b>RK Digital Labs</b>) isliye banaya gaya hai kyunki students, job holders aur business owners ka kaafi time roz wahi common messages ka reply dene mein chala jata hai.",
+          storyP2: "Hamara mission simple hai: aapko ek aisa AI assistant dena jo aapke diye gaye details aur rules ke hisaab se natural Hindi/Hinglish/English mein jawab de aur poora control aapke haath mein rakhe.",
+          values: [
+            { icon: "⚡", title: "Tez Aur Aasaan", desc: "Sirf ek baar apna data train karein aur 24/7 routine messages ko apne aap handle hone dein." },
+            { icon: "🔒", title: "Privacy & Control", desc: "Kaunsa channel ON rakhna hai, kise block karna hai, aur AI ko kya bolna hai — sab aap decide karte hain." },
+            { icon: "🇮🇳", title: "Hinglish & Hindi Friendly", desc: "Indian users ke natural baat-cheet style ke liye banaya gaya — bina robotic replies ke." }
+          ],
+          modesHeading: "Ek App, Do Smart Modes",
+          modes: [
+            { title: "👤 Normal User Mode", desc: "Students, job holders aur freelancers ke liye — class, meeting ya rest ke time polite personal reply." },
+            { title: "🏢 Business Mode", desc: "Shops, creators aur agencies ke liye — price, offers, stock status aur customer leads automatic manage karne ke liye." }
+          ],
+          contactTitle: 'Contact <em>Us</em>',
+          contactSub: "Setup, payment approval ya kisi bhi sawal ke liye seedha humse sampark karein.",
+          lblEmailCard: "Support Email",
+          lblWebCard: "Official Website",
+          lblName: "Aapka Naam",
+          lblEmail: "Aapki Email",
+          lblTopic: "Vishay (Topic)",
+          lblMsg: "Aapka Message",
+          sendBtn: "✉ Email Se Message Bhejein",
+          phMsg: "Apna sawaal ya feedback yahan likhein..."
+        }
+      };
+
+      let lang = "en";
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+
+      function render() {
+        const d = CONTENT[lang];
+        document.getElementById("btnEn").setAttribute("aria-pressed", lang === "en");
+        document.getElementById("btnHi").setAttribute("aria-pressed", lang === "hi");
+        document.getElementById("heroTitle").innerHTML = d.heroTitle;
+        document.getElementById("heroSub").textContent = d.heroSub;
+        document.getElementById("storyHeading").textContent = d.storyHeading;
+        document.getElementById("storyP1").innerHTML = d.storyP1;
+        document.getElementById("storyP2").innerHTML = d.storyP2;
+        document.getElementById("valuesGrid").innerHTML = d.values.map(v => `
+          <div class="val-card">
+            <span class="val-icon">${v.icon}</span>
+            <b>${v.title}</b>
+            <p>${v.desc}</p>
+          </div>
+        `).join("");
+        document.getElementById("modesHeading").textContent = d.modesHeading;
+        document.getElementById("modesGrid").innerHTML = d.modes.map(m => `
+          <div class="mode-card">
+            <b>${m.title}</b>
+            <p>${m.desc}</p>
+          </div>
+        `).join("");
+        document.getElementById("contactTitle").innerHTML = d.contactTitle;
+        document.getElementById("contactSub").textContent = d.contactSub;
+        document.getElementById("lblEmailCard").textContent = d.lblEmailCard;
+        document.getElementById("lblWebCard").textContent = d.lblWebCard;
+        document.getElementById("lblName").textContent = d.lblName;
+        document.getElementById("lblEmail").textContent = d.lblEmail;
+        document.getElementById("lblTopic").textContent = d.lblTopic;
+        document.getElementById("lblMsg").textContent = d.lblMsg;
+        document.getElementById("sendBtn").textContent = d.sendBtn;
+        document.getElementById("cMsg").placeholder = d.phMsg;
+      }
+
+      document.getElementById("btnEn").addEventListener("click", () => { lang = "en"; render(); });
+      document.getElementById("btnHi").addEventListener("click", () => { lang = "hi"; render(); });
+
+      document.getElementById("copyEmailBtn").addEventListener("click", () => {
+        const email = "support@creab.in";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => showToast("Email copied ✓"), () => fallbackCopy(email));
+        } else {
+          fallbackCopy(email);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Email copied ✓"); } catch { showToast("Copy failed"); }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("contactForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("cName").value.trim();
+        const email = document.getElementById("cEmail").value.trim();
+        const topic = document.getElementById("cTopic").value;
+        const msg = document.getElementById("cMsg").value.trim();
+        const subject = encodeURIComponent(`[Yours AI] ${topic} — ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${msg}`);
+        window.location.href = `mailto:support@creab.in?subject=${subject}&body=${body}`;
+        showToast("Opening your email app...");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
